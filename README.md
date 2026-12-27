@@ -34,7 +34,7 @@ Screens: bottom navigation with Home, Analytics and Tips; settings (gear icon) h
 
 ## Home Assistant integration
 
-Install: copy `homeassistant/custom_components/brush_companion` to `<ha-config>/custom_components/`, restart HA, then Settings -> Devices & services -> Add integration -> Brush Companion. Works in a container install (plain `custom_components` folder, no HACS needed). Each brush owner is its own config entry (name + optional owner), so several brushes can live in one HA instance. The integration keeps the data of each entry in its own `.storage` file and shows a pairing link (and its QR code in the frontend) containing the HA URL and a per-entry token.
+Install: copy `homeassistant/custom_components/brush_companion` to `<ha-config>/custom_components/`, restart HA, then Settings -> Devices & services -> Add integration -> Brush Companion. Works in a container install (plain `custom_components` folder, no HACS needed). Each brush is its own config entry (name only), so several brushes can live in one HA instance. The integration keeps the data of each entry in its own `.storage` file and shows a pairing link (and its QR code in the frontend) containing the HA URL and a per-entry token.
 
 The app has two ways to connect:
 - **Pairing QR code** (Settings -> Home Assistant -> Scan QR code, or the phone camera on the link): the token is sent as `X-Brush-Token` to the integration's own HTTP API at `/api/brush_companion/{sessions,habits,brushheads,check}`. No HA account or long-lived token needed; the token can only read and write that one entry's data.

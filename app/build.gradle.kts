@@ -27,6 +27,20 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    signingConfigs {
+        // Only set up when the release workflow provides a keystore
+        // (env vars come from the BRUSH_KEYSTORE_* GitHub secrets).
+        val storePath = System.getenv("BRUSH_KEYSTORE_FILE")
+        if (storePath != null) {
+            create("release") {
+                storeFile = file(storePath)
+                storePassword = System.getenv("BRUSH_KEYSTORE_PASSWORD")
+                keyAlias = System.getenv("BRUSH_KEY_ALIAS")
+                keyPassword = System.getenv("BRUSH_KEY_PASSWORD")
+            }
+        }
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = true
@@ -34,6 +48,9 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro",
             )
+            // Without the secrets the release build stays unsigned; the CI
+            // check job only compiles it, publishing requires the secrets.
+            signingConfigs.findByName("release")?.let { signingConfig = it }
         }
     }
 

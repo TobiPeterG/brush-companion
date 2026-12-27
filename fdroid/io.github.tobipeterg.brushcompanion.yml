@@ -15,7 +15,7 @@ Repo: https://github.com/TobiPeterG/brush-companion.git
 Builds:
   - versionName: '0.1'
     versionCode: 1
-    commit: v0.1
+    commit: 5308431036d69d506b8fe686d4cda0073f24e847
     subdir: app
     gradle:
       - yes

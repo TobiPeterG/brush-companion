@@ -7,17 +7,15 @@ Android app and Home Assistant custom integration for Philips Sonicare toothbrus
 - `app/` Android app (Kotlin, Jetpack Compose, Material 3 with dynamic colors)
 - `fastlane/` store listing metadata for F-Droid/Play (descriptions, icon, changelogs per versionCode)
 - Home Assistant integration: separate repository https://github.com/TobiPeterG/brush-companion-ha (installation via HACS/Marketplace or manual, releases). The local project keeps a copy under `homeassistant/custom_components/brush_companion/`, which is not part of this Git repository.
-- `.github/workflows/` CI (tests, lint, debug build)
+- `.github/workflows/` CI (tests, lint, debug build) and release (signed APK, GitHub release)
 
 ## Releases
 
-Releases are published on F-Droid only; there are no prebuilt APKs or signing keys in this repository. F-Droid builds the app from source itself and signs it with its own key.
-
 1. Set `versionCode` and `versionName` in `app/build.gradle.kts` (literal values, F-Droid reads them as text).
 2. Add `fastlane/metadata/android/en-US/changelogs/<versionCode>.txt` (max 500 characters) and the German one under `de-DE`.
-3. Tag the commit `v<versionName>` and push the tag.
+3. Tag the commit `v<versionName>` and push the tag. `release.yml` checks that tag and `versionName` match, runs the unit tests and lint, builds the signed release APK (secrets `BRUSH_KEYSTORE_BASE64`, `BRUSH_KEYSTORE_PASSWORD`, `BRUSH_KEY_ALIAS`, `BRUSH_KEY_PASSWORD`) and attaches it to a GitHub release.
 
-F-Droid watches tags (`UpdateCheckMode: Tags`, `AutoUpdateMode: Version`) and adds new versions to fdroiddata automatically. The fdroiddata recipe is kept in `fdroid/io.github.tobipeterg.brushcompanion.yml` and sent to the fdroiddata project on GitLab as a merge request.
+F-Droid builds the app from this repository itself (no APK upload). It watches tags (`UpdateCheckMode: Tags`, `AutoUpdateMode: Version`) and adds new versions to fdroiddata automatically, so a release on GitHub and on F-Droid share the same tag. The fdroiddata recipe is kept in `fdroid/io.github.tobipeterg.brushcompanion.yml` and sent to the fdroiddata project on GitLab as a merge request.
 
 ## License
 

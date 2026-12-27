@@ -6,4 +6,6 @@
 local.properties
 __pycache__/
 *.pyc
+*.keystore
+*.jks
 homeassistant/

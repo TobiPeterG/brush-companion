@@ -223,6 +223,8 @@
     <string name="perm_grant">Erteilen</string>
     <string name="perm_bluetooth_scan_title">Bluetooth-Scan (Geräte in der Nähe)</string>
     <string name="perm_bluetooth_scan_purpose">Findet die Zahnbürste zum Koppeln und lässt das Handy im Hintergrund merken, wenn die Bürste sich meldet. Der Standort wird nicht verwendet.</string>
+    <string name="perm_camera_title">Kamera</string>
+    <string name="perm_camera_purpose">Nur zum Scannen des Home-Assistant-Kopplungscodes über den QR-Code in den Einstellungen. Die Kamera wird sonst nirgends verwendet.</string>
     <string name="perm_bluetooth_connect_title">Bluetooth-Verbindung</string>
     <string name="perm_bluetooth_connect_purpose">Baut die Verbindung zur gekoppelten Bürste auf und liest ihre Daten: Status, Sitzungen, Bürstenkopf.</string>
     <string name="perm_notifications_title">Benachrichtigungen</string>
@@ -263,7 +265,7 @@
     <string name="ha_sync_now">Jetzt synchronisieren</string>
     <string name="ha_disconnect">Trennen</string>
     <string name="ha_setup_intro">Verbinde Brush Companion mit deinem Home Assistant, um Sitzungen, Gewohnheiten und Bürstenkopfdaten zu synchronisieren und vorhandene Daten zu importieren.</string>
-    <string name="ha_setup_instructions">1. Installiere die Brush-Companion-Integration von https://github.com/TobiPeterG/brush-companion-ha in deinem Home Assistant und starte es neu.\n2. Füge die Integration unter Einstellungen → Geräte &amp; Dienste → Integration hinzufügen → Brush Companion hinzu.\n3. Öffne in Home Assistant dein Profil → Sicherheit → Langfristige Zugriffstoken und erstelle eines.\n4. Gib hier die Basis-URL deiner Instanz (z. B. http://192.168.1.10:8123) und das Token ein.</string>
+    <string name="ha_setup_instructions">1. Installiere die Brush-Companion-Integration von https://github.com/TobiPeterG/brush-companion-ha in deinem Home Assistant und starte es neu.\n2. Füge die Integration unter Einstellungen → Geräte &amp; Dienste → Integration hinzufügen → Brush Companion hinzu und gib der Bürste einen Namen. Home Assistant zeigt dann einen QR-Code.\n3. Scanne diesen QR-Code hier mit „QR-Code scannen“ oder füge den angezeigten Link ein.\nAlternativ: Gib die Basis-URL deiner Instanz (z. B. http://192.168.1.10:8123) und einen Langfristigen Zugriffstoken aus deinem Profil → Sicherheit → Langfristige Zugriffstoken ein.</string>
 
     <!-- Tipps & Tricks -->
     <string name="tips_tab_general">Mundgesundheit</string>
@@ -377,6 +379,12 @@
     <string name="battery_forecast_none">Die Lade-Prognose braucht einige Tage Verlauf.</string>
     <string name="battery_charge_soon">Die Bürste bald laden.</string>
     <string name="ha_scan_qr">QR-Code scannen</string>
+    <string name="qr_scanner_title">Kopplungscode scannen</string>
+    <string name="qr_scanner_hint">Richte die Kamera auf den QR-Code, den Home Assistant zeigt. Der Code wird automatisch erkannt.</string>
+    <string name="qr_scanner_close">Schließen</string>
+    <string name="qr_camera_denied">Die Kamera-Berechtigung fehlt. Erlaube sie in den App-Einstellungen oder gib URL und Token von Hand ein.</string>
+    <string name="qr_camera_error">Kamera-Fehler: %1$s</string>
+    <string name="qr_not_a_pair_link">Dieser Code ist kein Brush-Companion-Kopplungscode.</string>
     <string name="debug_last_crash">Letzter Absturz</string>
     <string name="debug_no_crash">Kein Absturz gespeichert.</string>
     <string name="debug_copy">Debug-Bericht kopieren</string>

@@ -261,8 +261,26 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     // ----------------------------------------------------------------- HA
 
+    /** The last pairing link the app received by deep link or QR scan. */
+    private val _pairLink = MutableStateFlow<PairLink?>(null)
+    val pairLink: StateFlow<PairLink?> = _pairLink.asStateFlow()
+
+    /**
+     * Set when a pairing link arrives (e.g. from the phone camera opening the
+     * QR link): the UI opens the Home Assistant settings page so the result is
+     * visible instead of staying silently on the home screen.
+     */
+    private val _openHaSettings = MutableStateFlow(false)
+    val openHaSettings: StateFlow<Boolean> = _openHaSettings.asStateFlow()
+
+    fun consumeOpenHaSettings() {
+        _openHaSettings.value = false
+    }
+
     /** Connect from a scanned or deep-linked pairing code. */
     fun saveHaFromLink(link: PairLink) {
+        _pairLink.value = link
+        _openHaSettings.value = true
         saveHa(link.url, link.token)
     }
 

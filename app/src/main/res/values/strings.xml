@@ -223,6 +223,8 @@
     <string name="perm_grant">Grant</string>
     <string name="perm_bluetooth_scan_title">Bluetooth scan (nearby devices)</string>
     <string name="perm_bluetooth_scan_purpose">Finds the toothbrush for pairing and lets the phone notice in the background when the brush advertises itself. Location is not used.</string>
+    <string name="perm_camera_title">Camera</string>
+    <string name="perm_camera_purpose">Only to scan the Home Assistant pairing QR code from the settings screen. The camera is not used anywhere else.</string>
     <string name="perm_bluetooth_connect_title">Bluetooth connect</string>
     <string name="perm_bluetooth_connect_purpose">Opens the connection to the paired brush and reads its data: status, sessions, brush head.</string>
     <string name="perm_notifications_title">Notifications</string>
@@ -263,7 +265,7 @@
     <string name="ha_sync_now">Sync now</string>
     <string name="ha_disconnect">Disconnect</string>
     <string name="ha_setup_intro">Connect Brush Companion to your Home Assistant to sync sessions, habits and brush head data and to read existing history.</string>
-    <string name="ha_setup_instructions">1. Install the Brush Companion integration from https://github.com/TobiPeterG/brush-companion-ha into your Home Assistant and restart it.\n2. Add the integration under Settings → Devices &amp; services → Add integration → Brush Companion.\n3. In Home Assistant open your profile → Security → Long-lived access tokens and create one.\n4. Enter the base URL of your instance (e.g. http://192.168.1.10:8123) and the token here.</string>
+    <string name="ha_setup_instructions">1. Install the Brush Companion integration from https://github.com/TobiPeterG/brush-companion-ha into your Home Assistant and restart it.\n2. Add the integration under Settings → Devices &amp; services → Add integration → Brush Companion and give the brush a name. Home Assistant then shows a QR code.\n3. Scan that QR code here with "Scan QR code", or paste the link it shows.\nAlternatively enter the base URL of your instance (e.g. http://192.168.1.10:8123) and a long-lived access token from your profile → Security → Long-lived access tokens.</string>
 
     <!-- Tips & tricks -->
     <string name="tips_tab_general">Oral health</string>
@@ -377,6 +379,12 @@
     <string name="battery_forecast_none">Charge prediction needs a few days of history.</string>
     <string name="battery_charge_soon">Charge the brush soon.</string>
     <string name="ha_scan_qr">Scan QR code</string>
+    <string name="qr_scanner_title">Scan the pairing code</string>
+    <string name="qr_scanner_hint">Point the camera at the QR code shown by Home Assistant. The code is recognised automatically.</string>
+    <string name="qr_scanner_close">Close</string>
+    <string name="qr_camera_denied">Camera permission is missing. Allow it in the app settings, or enter URL and token by hand.</string>
+    <string name="qr_camera_error">Camera error: %1$s</string>
+    <string name="qr_not_a_pair_link">That code is not a Brush Companion pairing code.</string>
     <string name="debug_last_crash">Last crash</string>
     <string name="debug_no_crash">No crash recorded.</string>
     <string name="debug_copy">Copy debug report</string>

@@ -40,12 +40,23 @@ fun HaSettingsScreen(vm: AppViewModel, nav: NavHostController) {
 
     var url by remember { mutableStateOf(vm.haUrl ?: "") }
     var token by remember { mutableStateOf(vm.haToken ?: "") }
+    var scanError by remember { mutableStateOf(false) }
 
     LaunchedEffect(state) {
         if (state is LoadState.Done) {
             // Re-read the stored values after a successful save.
             url = vm.haUrl ?: url
             token = vm.haToken ?: token
+        }
+    }
+
+    // Prefill the fields from a pairing link (deep link or QR scan) so a
+    // failed connection can be retried or checked by hand.
+    val link by vm.pairLink.collectAsStateWithLifecycle()
+    LaunchedEffect(link) {
+        link?.let {
+            url = it.url
+            token = it.token
         }
     }
 
@@ -78,13 +89,30 @@ fun HaSettingsScreen(vm: AppViewModel, nav: NavHostController) {
             modifier = Modifier.fillMaxWidth(),
         )
 
-        val scanQr = rememberQrScanner { text ->
-            val link = PairLink.parse(text)
-            if (link != null) {
-                url = link.url
-                token = link.token
-                vm.saveHa(link.url, link.token)
-            }
+        var scanning by remember { mutableStateOf(false) }
+        if (scanning) {
+            QrScannerDialog(
+                onResult = { text ->
+                    scanning = false
+                    val link = PairLink.parse(text)
+                    if (link != null) {
+                        scanError = false
+                        url = link.url
+                        token = link.token
+                        vm.saveHa(link.url, link.token)
+                    } else {
+                        scanError = true
+                    }
+                },
+                onDismiss = { scanning = false },
+            )
+        }
+        if (scanError) {
+            Text(
+                stringResource(R.string.qr_not_a_pair_link),
+                fontSize = 12.sp,
+                color = MaterialTheme.colorScheme.error,
+            )
         }
 
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -92,7 +120,7 @@ fun HaSettingsScreen(vm: AppViewModel, nav: NavHostController) {
                 enabled = !busy && url.isNotBlank() && token.isNotBlank(),
                 onClick = { vm.saveHa(url.trim(), token.trim()) },
             ) { Text(stringResource(R.string.ha_save)) }
-            OutlinedButton(enabled = !busy, onClick = scanQr) {
+            OutlinedButton(enabled = !busy, onClick = { scanning = true }) {
                 Text(stringResource(R.string.ha_scan_qr))
             }
         }

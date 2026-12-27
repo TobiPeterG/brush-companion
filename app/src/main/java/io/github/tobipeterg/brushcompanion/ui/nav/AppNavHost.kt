@@ -8,7 +8,9 @@ import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -40,6 +42,16 @@ fun AppNavHost(vm: AppViewModel) {
     val nav = rememberNavController()
     val backStack by nav.currentBackStackEntryAsState()
     val currentRoute = backStack?.destination?.route
+
+    // A pairing link (QR scan with the phone camera) opens the Home Assistant
+    // settings page, so the connection result is visible there.
+    val openHa by vm.openHaSettings.collectAsStateWithLifecycle()
+    LaunchedEffect(openHa) {
+        if (openHa) {
+            nav.navigate(Routes.SETTINGS_HA) { launchSingleTop = true }
+            vm.consumeOpenHaSettings()
+        }
+    }
 
     val tabs = listOf(
         Tab(Routes.HOME, R.string.tab_home, R.drawable.ic_home),

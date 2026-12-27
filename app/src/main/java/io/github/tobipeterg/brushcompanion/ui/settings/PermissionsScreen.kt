@@ -61,6 +61,7 @@ fun PermissionsScreen(nav: NavHostController) {
 
     val scan = remember(tick) { granted(context, Manifest.permission.BLUETOOTH_SCAN) }
     val connect = remember(tick) { granted(context, Manifest.permission.BLUETOOTH_CONNECT) }
+    val camera = remember(tick) { granted(context, Manifest.permission.CAMERA) }
     val notifications = remember(tick) {
         Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
             granted(context, Manifest.permission.POST_NOTIFICATIONS)
@@ -90,6 +91,13 @@ fun PermissionsScreen(nav: NavHostController) {
                 granted = connect,
                 actionLabel = stringResource(R.string.perm_grant),
                 onAction = { permissionLauncher.launch(Manifest.permission.BLUETOOTH_CONNECT) },
+            )
+            PermissionRow(
+                title = stringResource(R.string.perm_camera_title),
+                purpose = stringResource(R.string.perm_camera_purpose),
+                granted = camera,
+                actionLabel = stringResource(R.string.perm_grant),
+                onAction = { permissionLauncher.launch(Manifest.permission.CAMERA) },
             )
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
                 PermissionRow(

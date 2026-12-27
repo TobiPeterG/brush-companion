@@ -31,6 +31,8 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import java.time.LocalDate
 
 data class HomeData(
@@ -213,6 +215,9 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     private val _haState = MutableStateFlow<LoadState>(LoadState.Idle)
     val haState: StateFlow<LoadState> = _haState.asStateFlow()
 
+    /** Serializes syncs so a button tap cannot start a second one while one runs. */
+    private val syncLock = Mutex()
+
     private val _historyState = MutableStateFlow<HistoryState>(HistoryState.Idle)
     val historyState: StateFlow<HistoryState> = _historyState.asStateFlow()
 
@@ -261,30 +266,39 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         saveHa(link.url, link.token)
     }
 
+    /**
+     * Stores the connection after the check passed and runs a full two-way
+     * sync right away, so a fresh connection never leaves Home Assistant (or
+     * the app) holding only half of the data.
+     */
     fun saveHa(url: String, token: String) {
         viewModelScope.launch {
-            _haState.value = LoadState.Loading
-            val check = HomeAssistantApi(url, token).check()
-            if (check.isFailure) {
-                _haState.value = LoadState.Failed(
-                    FailureReason.NETWORK, check.exceptionOrNull()?.message,
-                )
-                return@launch
+            syncLock.withLock {
+                _haState.value = LoadState.Loading
+                val check = HomeAssistantApi(url, token).check()
+                if (check.isFailure) {
+                    _haState.value = LoadState.Failed(
+                        FailureReason.NETWORK, check.exceptionOrNull()?.message,
+                    )
+                    return@withLock
+                }
+                prefs.haUrl = url.trimEnd('/')
+                prefs.haToken = token
+                prefs.haBannerDismissed = true
+                _hasHa.value = true
+                _showHaBanner.value = false
+                _haState.value = syncResultToState(haSync.syncAll())
             }
-            prefs.haUrl = url.trimEnd('/')
-            prefs.haToken = token
-            prefs.haBannerDismissed = true
-            _hasHa.value = true
-            _showHaBanner.value = false
-            _haState.value = syncResultToState(haSync.importFromHa())
         }
     }
 
     /** Re-check the stored connection without saving anything. */
     fun testHaConnection() {
         viewModelScope.launch {
-            _haState.value = LoadState.Loading
-            _haState.value = syncResultToState(haSync.check())
+            syncLock.withLock {
+                _haState.value = LoadState.Loading
+                _haState.value = syncResultToState(haSync.check())
+            }
         }
     }
 
@@ -303,17 +317,13 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         _showHaBanner.value = false
     }
 
-    fun importFromHa() {
+    /** Manual full sync from the settings screen: push local data, pull the rest. */
+    fun syncNow() {
         viewModelScope.launch {
-            _haState.value = LoadState.Loading
-            _haState.value = syncResultToState(haSync.importFromHa())
-        }
-    }
-
-    fun exportToHa() {
-        viewModelScope.launch {
-            _haState.value = LoadState.Loading
-            _haState.value = syncResultToState(haSync.exportToHa())
+            syncLock.withLock {
+                _haState.value = LoadState.Loading
+                _haState.value = syncResultToState(haSync.syncAll())
+            }
         }
     }
 

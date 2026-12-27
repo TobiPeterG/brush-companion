@@ -14,12 +14,8 @@ class HaUiStateTest {
     fun successOutcomesMapToTypedStates() {
         assertEquals(LoadState.Checked("Bad"), syncResultToState(Result.success(SyncOutcome.Checked("Bad"))))
         assertEquals(
-            LoadState.Imported(3, 2),
-            syncResultToState(Result.success(SyncOutcome.Imported(3, 2))),
-        )
-        assertEquals(
-            LoadState.Exported(3, 2, 1),
-            syncResultToState(Result.success(SyncOutcome.Exported(3, 2, 1))),
+            LoadState.Synced(3, 2, 1, 4, 0),
+            syncResultToState(Result.success(SyncOutcome.Synced(3, 2, 1, 4, 0))),
         )
     }
 

@@ -1,0 +1,1 @@
+First connection now syncs all data in both directions right away. Home Assistant settings has one "Sync now" button instead of separate import and export; the result shows what was sent and what came back new.

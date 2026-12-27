@@ -16,8 +16,16 @@ sealed interface LoadState {
     sealed interface Done : LoadState
 
     data class Checked(val name: String? = null) : Done
-    data class Imported(val sessions: Int, val habits: Int) : Done
-    data class Exported(val sessions: Int, val habits: Int, val heads: Int) : Done
+
+    /** A full sync: what was pushed to Home Assistant and what came back new. */
+    data class Synced(
+        val sessions: Int,
+        val habits: Int,
+        val heads: Int,
+        val importedSessions: Int,
+        val importedHabits: Int,
+    ) : Done
+
     data class Failed(val reason: FailureReason, val detail: String? = null) : Done
 }
 
@@ -37,8 +45,13 @@ fun <T : SyncOutcome> syncResultToState(result: Result<T>): LoadState = result.f
     onSuccess = { outcome ->
         when (outcome) {
             is SyncOutcome.Checked -> LoadState.Checked(outcome.name)
-            is SyncOutcome.Imported -> LoadState.Imported(outcome.sessions, outcome.habits)
-            is SyncOutcome.Exported -> LoadState.Exported(outcome.sessions, outcome.habits, outcome.heads)
+            is SyncOutcome.Synced -> LoadState.Synced(
+                outcome.sessions,
+                outcome.habits,
+                outcome.heads,
+                outcome.importedSessions,
+                outcome.importedHabits,
+            )
         }
     },
     onFailure = { error ->

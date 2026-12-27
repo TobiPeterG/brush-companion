@@ -11,8 +11,18 @@ import io.github.tobipeterg.brushcompanion.data.BrushStore
 sealed interface SyncOutcome {
     /** The connection worked; [name] is the device name the integration reported, if any. */
     data class Checked(val name: String?) : SyncOutcome
-    data class Imported(val sessions: Int, val habits: Int) : SyncOutcome
-    data class Exported(val sessions: Int, val habits: Int, val heads: Int) : SyncOutcome
+
+    /**
+     * A full sync finished. The first three counts are what was pushed to Home
+     * Assistant, the last two what came back as new local records.
+     */
+    data class Synced(
+        val sessions: Int,
+        val habits: Int,
+        val heads: Int,
+        val importedSessions: Int,
+        val importedHabits: Int,
+    ) : SyncOutcome
 }
 
 /**
@@ -51,20 +61,15 @@ class HaSync(private val prefs: Prefs, private val store: BrushStore) {
     suspend fun pushBattery(sample: BatterySample): Result<Unit> =
         api()?.pushBattery(sample) ?: notConfigured()
 
-    /** Pull everything from HA and merge into the local store. */
-    suspend fun importFromHa(): Result<SyncOutcome.Imported> {
-        val api = api() ?: return notConfigured()
-        return runCatchingCancellable {
-            val sessions = api.fetchSessions().getOrThrow()
-            val habits = api.fetchHabits().getOrThrow()
-            val added = store.mergeFromHa(sessions)
-            store.mergeHabitsFromHa(habits)
-            SyncOutcome.Imported(added, habits.size)
-        }
-    }
-
-    /** Push everything local to HA (first connection). */
-    suspend fun exportToHa(): Result<SyncOutcome.Exported> {
+    /**
+     * Full two-way sync: push all local data to Home Assistant, then pull what
+     * Home Assistant has and merge it into the local store. Runs right after
+     * the connection is set up and from the manual sync button.
+     *
+     * Both sides end up with the union of their records, local data winning on
+     * a shared key (the integration stores pushes by key with the same rule).
+     */
+    suspend fun syncAll(): Result<SyncOutcome.Synced> {
         val api = api() ?: return notConfigured()
         return runCatchingCancellable {
             val sessions = store.sessions.value
@@ -74,7 +79,17 @@ class HaSync(private val prefs: Prefs, private val store: BrushStore) {
             api.pushHabits(habits).getOrThrow()
             api.pushBrushHeads(heads).getOrThrow()
             store.battery.value.lastOrNull()?.let { api.pushBattery(it).getOrThrow() }
-            SyncOutcome.Exported(sessions.size, habits.size, heads.size)
+            val remoteSessions = api.fetchSessions().getOrThrow()
+            val remoteHabits = api.fetchHabits().getOrThrow()
+            val addedSessions = store.mergeFromHa(remoteSessions)
+            val addedHabits = store.mergeHabitsFromHa(remoteHabits)
+            SyncOutcome.Synced(
+                sessions = sessions.size,
+                habits = habits.size,
+                heads = heads.size,
+                importedSessions = addedSessions,
+                importedHabits = addedHabits,
+            )
         }
     }
 }

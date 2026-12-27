@@ -99,14 +99,11 @@ fun HaSettingsScreen(vm: AppViewModel, nav: NavHostController) {
 
         if (hasHa) {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Button(enabled = !busy, onClick = { vm.syncNow() }) {
+                    Text(stringResource(R.string.ha_sync_now))
+                }
                 OutlinedButton(enabled = !busy, onClick = { vm.testHaConnection() }) {
                     Text(stringResource(R.string.ha_test))
-                }
-                OutlinedButton(enabled = !busy, onClick = { vm.importFromHa() }) {
-                    Text(stringResource(R.string.settings_import))
-                }
-                OutlinedButton(enabled = !busy, onClick = { vm.exportToHa() }) {
-                    Text(stringResource(R.string.settings_export))
                 }
             }
         }
@@ -122,13 +119,8 @@ fun HaSettingsScreen(vm: AppViewModel, nav: NavHostController) {
                 fontSize = 12.sp,
                 color = MaterialTheme.colorScheme.primary,
             )
-            is LoadState.Imported -> Text(
-                pluralStringResource(R.plurals.ha_state_imported, s.sessions, s.sessions, s.habits),
-                fontSize = 12.sp,
-                color = MaterialTheme.colorScheme.primary,
-            )
-            is LoadState.Exported -> Text(
-                pluralStringResource(R.plurals.ha_state_exported, s.sessions, s.sessions, s.habits, s.heads),
+            is LoadState.Synced -> Text(
+                syncText(s),
                 fontSize = 12.sp,
                 color = MaterialTheme.colorScheme.primary,
             )
@@ -147,6 +139,19 @@ fun HaSettingsScreen(vm: AppViewModel, nav: NavHostController) {
             }
         }
     }
+}
+
+/** Two lines: what went to Home Assistant and what came back as new. */
+@Composable
+private fun syncText(s: LoadState.Synced): String {
+    val pushed = pluralStringResource(
+        R.plurals.ha_state_synced_pushed, s.sessions, s.sessions, s.habits, s.heads,
+    )
+    val pulled = pluralStringResource(
+        R.plurals.ha_state_synced_pulled, s.importedSessions + s.importedHabits,
+        s.importedSessions, s.importedHabits,
+    )
+    return pushed + "\n" + pulled
 }
 
 @Composable

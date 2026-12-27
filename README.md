@@ -40,6 +40,8 @@ The app has two ways to connect:
 - **Pairing QR code** (Settings -> Home Assistant -> Scan QR code, or the phone camera on the link): the token is sent as `X-Brush-Token` to the integration's own HTTP API at `/api/brush_companion/{sessions,habits,brushheads,check}`. No HA account or long-lived token needed; the token can only read and write that one entry's data.
 - **Long-lived HA token** (JWT): sent as Bearer to the classic `brush_companion.*` services below (the app detects this by the `eyJ` prefix).
 
+After the first connection is saved the app runs a full two-way sync: it pushes all local sessions, habits, brush heads and the newest battery reading to Home Assistant, then pulls what Home Assistant has and merges it into the local store. The same sync runs from the **Sync now** button in Settings -> Home Assistant, which also shows how many records were sent and how many came back new.
+
 Services (operate on all entries, called with a Bearer long-lived token):
 
 | Service | Purpose |

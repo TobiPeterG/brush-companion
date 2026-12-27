@@ -134,12 +134,15 @@ class BrushStore(
         persist(_sessions.value, updated, _heads.value)
     }
 
-    suspend fun mergeHabitsFromHa(incoming: List<HabitEntry>) = mutex.withLock {
+    /** Merges habit entries coming from Home Assistant; returns how many were new. */
+    suspend fun mergeHabitsFromHa(incoming: List<HabitEntry>): Int = mutex.withLock {
+        val before = _habits.value.size
         val (updated, changed) = mergeHabits(_habits.value, incoming)
         if (changed) {
             _habits.value = updated
             persist(_sessions.value, updated, _heads.value)
         }
+        updated.size - before
     }
 
     /**

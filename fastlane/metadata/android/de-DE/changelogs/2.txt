@@ -1,0 +1,1 @@
+Die erste Verbindung gleicht jetzt sofort alle Daten in beide Richtungen ab. In den Home-Assistant-Einstellungen gibt es einen "Jetzt synchronisieren"-Button statt Import und Export getrennt; das Ergebnis zeigt gesendete und neu empfangene Daten.

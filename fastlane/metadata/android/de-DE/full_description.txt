@@ -1,0 +1,7 @@
+Brush Companion spricht direkt per Bluetooth Low Energy mit Philips-Sonicare-Zahnbürsten, die das klassische GATT-Protokoll verwenden (zum Beispiel die DiamondClean 9000), und kann die gesammelten Daten an deine eigene Home-Assistant-Instanz senden.
+
+Die App zeichnet jede abgeschlossene Putzsitzung auf (Dauer, Modus, Intensität, Zeit mit zu viel Druck, Nutzung des Bürstenkopfs), verfolgt den Verschleiß des Bürstenkopfs, führt einen Akkuverlauf mit Ladeprognose und zeigt Statistiken für die letzten 7, 30, 90 oder 365 Tage. Sitzungen lassen sich als ignoriert markieren; sie bleiben in der Liste, fallen aber aus jeder Statistik heraus.
+
+Alles bleibt auf dem Handy, solange du es nicht mit deinem Home Assistant verbindest: keine Cloud, kein Konto, kein Tracking. Die Verbindung läuft über die Custom-Integration Brush Companion (QR-Code zum Koppeln, kein Home-Assistant-Konto nötig) oder über ein langfristiges Zugriffstoken von Home Assistant.
+
+Die App braucht Bluetooth-Berechtigungen, um die Zahnbürste zu finden und auszulesen. Google Play Services werden nicht benötigt.

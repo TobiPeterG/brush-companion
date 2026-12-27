@@ -1,0 +1,1 @@
+Erste Version: Putzsitzungen per Bluetooth auslesen, Statistiken für 7 bis 365 Tage, Bürstenkopfverschleiß, Akkuverlauf und Home-Assistant-Abgleich.

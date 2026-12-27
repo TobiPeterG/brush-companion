@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Monochrome variant: the system tints it, so all elements are single-colour and the bristle slots are omitted. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path android:fillColor="#00000000" android:strokeColor="#FFFFFF" android:strokeWidth="4.5" android:strokeLineCap="round" android:pathData="M49.14,26.43 A28,28 0 1 1 27.69,63.58" />
+    <path android:fillColor="#FFFFFF" android:pathData="M54.00,50.00 H54.00 A5.5,5.5 0 0 1 59.50,55.50 V70.50 A5.5,5.5 0 0 1 54.00,76.00 H54.00 A5.5,5.5 0 0 1 48.50,70.50 V55.50 A5.5,5.5 0 0 1 54.00,50.00 Z" />
+    <path android:fillColor="#FFFFFF" android:pathData="M53.00,30.00 H55.00 A6.5,6.5 0 0 1 61.50,36.50 V45.50 A6.5,6.5 0 0 1 55.00,52.00 H53.00 A6.5,6.5 0 0 1 46.50,45.50 V36.50 A6.5,6.5 0 0 1 53.00,30.00 Z" />
+</vector>

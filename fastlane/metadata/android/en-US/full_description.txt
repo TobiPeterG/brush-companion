@@ -1,0 +1,7 @@
+Brush Companion talks to Philips Sonicare toothbrushes that use the classic GATT protocol (for example the DiamondClean 9000) directly over Bluetooth Low Energy and can send the collected data to your own Home Assistant instance.
+
+The app records every finished brushing session (duration, mode, intensity, time spent brushing too hard, brush head usage), tracks the wear of the brush head, keeps a battery history with a charge forecast, and shows statistics for the last 7, 30, 90 or 365 days. Sessions can be marked as ignored so they stay in the list but drop out of every statistic.
+
+Everything stays on the phone unless you connect it to your Home Assistant: no cloud, no account, no tracking. The connection works either through the Brush Companion custom integration (pairing QR code, no Home Assistant account needed) or through a long-lived Home Assistant access token.
+
+The app needs Bluetooth permissions to find and read the toothbrush. It does not require Google Play services.

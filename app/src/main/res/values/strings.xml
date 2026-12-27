@@ -1,0 +1,400 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Brush Companion</string>
+
+    <string name="notif_channel_name">Toothbrush connection</string>
+    <string name="notif_channel_desc">Keeps a Bluetooth link to the toothbrush to record brushing sessions.</string>
+    <string name="notif_title">Toothbrush connected</string>
+
+    <!-- Pairing -->
+    <string name="pair_title">Connect your toothbrush</string>
+    <string name="pair_subtitle">Brush Companion reads your brushing sessions directly over Bluetooth. No cloud, no account.</string>
+    <string name="pair_step_permissions">1 — Allow Bluetooth access</string>
+    <string name="pair_step_scan">2 — Find and pair your brush</string>
+    <string name="pair_grant">Allow permissions</string>
+    <string name="pair_granted">Permissions granted</string>
+    <string name="pair_search">Search for toothbrush</string>
+    <string name="pair_searching">Searching …</string>
+    <string name="pair_not_found">No toothbrush found. Make sure it is awake (pick it up or press a button) and close to the phone.</string>
+    <string name="pair_success">%s connected. The brush is paired.</string>
+    <string name="pair_failed">Connection failed. Please try again.</string>
+    <string name="pair_hint">The brush only advertises for a short time after it is picked up. Hold the phone close to it.</string>
+    <string name="pair_bond_hint">If Android asks to pair with the brush, confirm the dialog.</string>
+
+    <!-- Home -->
+    <string name="ha_banner_title">Connect to Home Assistant</string>
+    <string name="ha_banner_sub">Sync sessions with your Home Assistant and import existing history.</string>
+    <string name="ha_connect">Connect</string>
+    <string name="ha_ignore">Ignore</string>
+    <string name="ha_url">Base URL (e.g. http://192.168.1.10:8123)</string>
+    <string name="ha_token">Long-lived access token</string>
+    <string name="ha_save">Save and connect</string>
+
+    <string name="status_connected">Connected</string>
+    <string name="status_connecting">Connecting …</string>
+    <string name="status_disconnected">Not connected</string>
+    <string name="handle_state_off">Off</string>
+    <string name="handle_state_standby">Standby</string>
+    <string name="handle_state_run">Brushing</string>
+    <string name="handle_state_charge">Charging</string>
+    <string name="handle_state_shutdown">Shutdown</string>
+    <string name="handle_state_brushing">Brushing</string>
+    <string name="handle_state_paused">Paused</string>
+    <string name="handle_state_complete">Session complete</string>
+    <string name="handle_state_aborted">Session aborted</string>
+
+    <string name="mode_clean">Clean</string>
+    <string name="mode_white_plus">White+</string>
+    <string name="mode_gum_health">Gum Health</string>
+    <string name="mode_deep_clean_plus">Deep Clean+</string>
+    <string name="mode_sensitive">Sensitive</string>
+    <string name="mode_tongue_care">Tongue Care</string>
+    <string name="intensity_low">Low</string>
+    <string name="intensity_medium">Medium</string>
+    <string name="intensity_high">High</string>
+
+    <string name="battery">Battery</string>
+    <string name="mode_label">Mode</string>
+    <string name="intensity_label">Intensity</string>
+
+    <string name="today">Today</string>
+    
+    <string name="last7">Last 7 days</string>
+    <string name="total_sessions">All sessions</string>
+
+    <string name="insights_title">Insights</string>
+    <string name="insight_brush_goal_title">Brush %d× a day</string>
+    <string name="insight_brush_twice_body">Dental associations recommend brushing for two minutes in the morning and before bed.</string>
+    <string name="insight_brush_goal_done">You have brushed %d× today. Keep it up.</string>
+    <plurals name="insight_brush_goal_open">
+        <item quantity="one">You have brushed %1$d× today. %2$d more session to reach your goal.</item>
+        <item quantity="other">You have brushed %1$d× today. %2$d more sessions to reach your goal.</item>
+    </plurals>
+    <string name="insight_two_minutes_title">Full two minutes</string>
+    <string name="insight_two_minutes_body">Two minutes per session is the evidence-based standard. Your last session was %d s.</string>
+    <string name="insight_pressure_title">Watch your pressure</string>
+    <string name="insight_pressure_body">Your last session had %d s of too much pressure. Brushing hard wears enamel and gums.</string>
+    <string name="insight_floss_title">Interdental care</string>
+    <string name="insight_floss_body">Flossing or interdental brushes once a day removes plaque between teeth that a brush cannot reach.</string>
+    <string name="insight_floss_done">Flossing done today.</string>
+    <string name="insight_floss_open">Not flossed today yet.</string>
+    <string name="insight_head_title">Brush head age</string>
+    <string name="insight_head_body">Brush heads should be replaced every 3 months or when wear reaches 100%%. Current wear: %d%%.</string>
+    <string name="insight_streak_title">Consistency</string>
+    
+
+    <string name="habits_title">Daily habits</string>
+    <string name="habit_floss">Floss</string>
+    <string name="habit_mouthwash">Mouthwash</string>
+    <string name="habit_interdental">Interdental brush</string>
+    <string name="habits_hint">Tap to mark today.</string>
+
+    <string name="recent_sessions">Recent sessions</string>
+    <string name="no_sessions">No sessions yet. Brush and the app will record it.</string>
+    <string name="source_ha">HA</string>
+    <string name="session_ignore">Ignore session</string>
+    <string name="session_ignored">ignored</string>
+    <string name="session_ignore_title">Ignore session?</string>
+    <string name="session_ignore_body">The session stays in the list but no longer counts in statistics (streaks, averages, charts).</string>
+    <string name="session_ignore_confirm">Yes, ignore</string>
+    <string name="session_restore">Restore session</string>
+    <string name="session_restore_title">Restore session?</string>
+    <string name="session_restore_body">The session counts in the statistics again.</string>
+    <string name="session_restore_confirm">Yes, restore</string>
+    <string name="session_ignore_cancel">Cancel</string>
+
+    <string name="settings">Settings</string>
+    <string name="settings_paired">Paired brush</string>
+    <string name="settings_unpair">Unpair</string>
+    <string name="settings_ha_connected">Home Assistant: connected</string>
+    <string name="settings_ha_not">Home Assistant: not connected</string>
+
+    <string name="permissions_needed">Bluetooth permission is needed to find your toothbrush.</string>
+
+    <!-- Brush head card -->
+    <string name="brushhead_title">Brush head</string>
+    <string name="brushhead_none">No brush head detected on the handle.</string>
+    <string name="brushhead_wear_of">%1$d%% used</string>
+    
+    <string name="brushhead_usage_seconds">%1$d s of %2$d s</string>
+    <string name="brushhead_serial">Serial %s</string>
+    <string name="brushhead_replaced_hint">New head? The handle reports the new serial within a few seconds of attaching it.</string>
+    <string name="brushhead_type_adaptive_clean">Adaptive Clean</string>
+    <string name="brushhead_type_adaptive_white">Adaptive White</string>
+    <string name="brushhead_type_adaptive_gums">Adaptive Gums</string>
+    <string name="brushhead_type_tongue_clean">Tongue Clean</string>
+    <string name="brushhead_type_premium_all_in_one">All-in-One</string>
+    <string name="brushhead_type_sensitive">Sensitive</string>
+    <string name="brushhead_type_non_rfid">Non-RFID</string>
+
+    <!-- Live sensors -->
+    <string name="pressure_live">Pressure</string>
+    <string name="pressure_ok">OK</string>
+    <string name="pressure_optimal">Optimal</string>
+    <string name="pressure_too_high">Too much pressure</string>
+    <string name="pressure_session_time">%1$.1f s too hard this session</string>
+    <string name="temperature_label">Handle</string>
+    <string name="motor_runtime">Motor runtime</string>
+    <string name="session_counter">Sessions on handle</string>
+    <string name="handle_clock">Handle clock</string>
+    <string name="handle_clock_unset">not set</string>
+
+    <string name="device_title">Device</string>
+    <string name="device_serial">Serial</string>
+    <string name="device_firmware">Firmware</string>
+    <string name="device_hardware">Hardware</string>
+    <string name="device_manufacturer">Manufacturer</string>
+    <string name="device_model">Model</string>
+    <string name="device_errors">Errors</string>
+    <string name="device_errors_none">none</string>
+    <string name="device_errors_persistent">persistent 0x%1$X</string>
+    <string name="device_settings">Settings</string>
+    <string name="settings_adaptive">Adaptive intensity</string>
+    <string name="settings_scrubbing">Scrubbing feedback</string>
+    <string name="settings_pressure_feedback">Pressure feedback</string>
+    <string name="device_quadpacer">QuadPacer segment</string>
+    <string name="device_easy_start">Easy-start stage</string>
+    <string name="history_load">Load stored sessions from brush</string>
+    <string name="history_loading">Loading …</string>
+    
+
+    <string name="rawlog_title">Raw feedback</string>
+    <string name="rawlog_clear">Clear</string>
+    <string name="rawlog_hint">Latest raw bytes per characteristic (hex) – compare with the decoded values above. Also in Logcat under tag BleRaw.</string>
+
+    <string name="imu_label">IMU</string>
+    <string name="imu_rest">1 g raw (calibrated at rest)</string>
+
+    <!-- formatting and generic values -->
+    <string name="value_unknown">—</string>
+    <string name="loading">…</string>
+    <string name="duration_min_s">%1$d min %2$d s</string>
+    <string name="duration_s">%1$d s</string>
+    <string name="runtime_h_min">%1$d h %2$d min</string>
+    <string name="temperature_celsius">%1$.1f °C</string>
+    <string name="battery_percent">%1$d%%</string>
+    <string name="brushing_progress_a11y">Brushing progress: %1$d%%</string>
+    <string name="sessions_count">%1$d×</string>
+    
+    <string name="rawlog_entry">%1$s · %2$s ×%3$d</string>
+
+    <plurals name="sessions_last7">
+        <item quantity="one">%d session</item>
+        <item quantity="other">%d sessions</item>
+    </plurals>
+
+    <plurals name="brushhead_sessions_left">
+        <item quantity="one">≈ %d session left</item>
+        <item quantity="other">≈ %d sessions left</item>
+    </plurals>
+    <plurals name="brushhead_history">
+        <item quantity="one">%d head tracked</item>
+        <item quantity="other">%d heads tracked</item>
+    </plurals>
+    <string name="last7_total">Total this week: %s</string>
+    <string name="settings_import">Import from Home Assistant</string>
+    <string name="settings_export">Export to Home Assistant</string>
+
+    <plurals name="streak_days">
+        <item quantity="one">%d day in a row</item>
+        <item quantity="other">%d days in a row</item>
+    </plurals>
+    <plurals name="insight_streak_body">
+        <item quantity="one">You have brushed %d day in a row. Routine matters more than intensity.</item>
+        <item quantity="other">You have brushed %d days in a row. Routine matters more than intensity.</item>
+    </plurals>
+    <plurals name="history_loaded">
+        <item quantity="one">%d session fetched</item>
+        <item quantity="other">%d sessions fetched</item>
+    </plurals>
+
+    <!-- Navigation -->
+    <string name="tab_home">Home</string>
+    <string name="tab_analytics">Analytics</string>
+    <string name="tab_tips">Tips</string>
+
+    <!-- Settings -->
+    <string name="settings_goals">Goals &amp; routines</string>
+    <string name="settings_goals_sub">Habits and brushing targets</string>
+    <string name="settings_permissions">Permissions</string>
+    <string name="settings_permissions_sub">Required access and what for</string>
+    <string name="perm_section_runtime">Requested at runtime</string>
+    <string name="perm_section_install">Granted automatically at install</string>
+    <string name="perm_granted">Granted</string>
+    <string name="perm_not_granted">Not granted</string>
+    <string name="perm_grant">Grant</string>
+    <string name="perm_bluetooth_scan_title">Bluetooth scan (nearby devices)</string>
+    <string name="perm_bluetooth_scan_purpose">Finds the toothbrush for pairing and lets the phone notice in the background when the brush advertises itself. Location is not used.</string>
+    <string name="perm_bluetooth_connect_title">Bluetooth connect</string>
+    <string name="perm_bluetooth_connect_purpose">Opens the connection to the paired brush and reads its data: status, sessions, brush head.</string>
+    <string name="perm_notifications_title">Notifications</string>
+    <string name="perm_notifications_purpose">Shows the notification of the short connection and the brushing progress. Without it the app still works, the notifications are just not shown.</string>
+    <string name="perm_companion_title">Companion device association</string>
+    <string name="perm_companion_purpose">Lets Android start the connection in the background when the brush advertises, without a service running all the time. Set up during pairing.</string>
+    <string name="perm_companion_failed">Could not set up the association. Make sure the app is allowed to find nearby devices, then try again.</string>
+    <string name="perm_companion_action">Set up</string>
+    <string name="perm_internet_title">Internet</string>
+    <string name="perm_internet_purpose">Only for the optional sync with Home Assistant.</string>
+    <string name="perm_foreground_title">Foreground service (connected device)</string>
+    <string name="perm_foreground_purpose">Keeps the connection to the brush alive while the app is in the background. The service runs only while connected and stops by itself; its ongoing notification is the visible sign of that.</string>
+    <string name="perm_boot_title">Start after reboot</string>
+    <string name="perm_boot_purpose">After a reboot or app update the background scan for the brush must be registered again.</string>
+    <string name="perm_notes_hint">If a permission was denied permanently, Android no longer shows the dialog. Allow it in the system settings of the app.</string>
+    <string name="perm_open_system_settings">Open system app settings</string>
+    <string name="perm_notes_title">Background and battery</string>
+    <string name="perm_notes_body">No battery-optimization exemption is requested. Between brushing sessions no service runs; a hardware-offloaded Bluetooth scan wakes the app only when the brush advertises. The foreground service exists only for the duration of one connection and stops after at most 90 seconds without brushing.</string>
+    <string name="settings_ha">Home Assistant</string>
+    <string name="settings_about">About</string>
+    <string name="settings_about_sub">Version and debug information</string>
+    <string name="about_version">Version %1$s (%2$d)</string>
+    <string name="about_description">Reads your toothbrush directly over Bluetooth. No cloud, no account.</string>
+    <string name="debug_title">Debug</string>
+    <string name="debug_sub">Raw Bluetooth log and last crash</string>
+
+    <string name="goals_habits_title">Tracked habits</string>
+    <string name="goals_habits_hint">Enabled habits appear on the home screen and in the insights.</string>
+    <string name="goals_brushing_title">Brushing goals</string>
+    <string name="goals_daily_count">Sessions per day</string>
+    <string name="goals_min_session">Minimum session length</string>
+    <string name="goals_day_title">Day boundary</string>
+    <string name="goals_day_start">A brushing day starts at</string>
+    <string name="goals_day_start_time">%1$02d:00</string>
+    <string name="goals_day_hint">Brushing after midnight counts for the previous day until this time. 00:00 means the day changes at midnight.</string>
+
+    <string name="ha_test">Test connection</string>
+    <string name="ha_disconnect">Disconnect</string>
+    <string name="ha_setup_intro">Connect Brush Companion to your Home Assistant to sync sessions, habits and brush head data and to read existing history.</string>
+    <string name="ha_setup_instructions">1. Install the Brush Companion integration from https://github.com/TobiPeterG/brush-companion-ha into your Home Assistant and restart it.\n2. Add the integration under Settings → Devices &amp; services → Add integration → Brush Companion.\n3. In Home Assistant open your profile → Security → Long-lived access tokens and create one.\n4. Enter the base URL of your instance (e.g. http://192.168.1.10:8123) and the token here.</string>
+
+    <!-- Tips & tricks -->
+    <string name="tips_tab_general">Oral health</string>
+    <string name="tips_tab_device">Your brush</string>
+    <string name="tips_of_the_day">Tip of the day</string>
+    <string name="tips_learn_more">Learn more</string>
+
+    <string name="device_family_diamondclean9000">DiamondClean 9000</string>
+    <string name="device_family_kids">Sonicare for Kids</string>
+    <string name="device_family_generic">Sonicare</string>
+
+    <string name="mode_desc_clean">Everyday clean, 2 minutes: six mouth areas, 20 seconds each.</string>
+    <string name="mode_desc_white_plus">Removes surface stains and polishes the front teeth, 2 min 40 s: six areas of 20 s, then two more polishes of 20 s on the front teeth.</string>
+    <string name="mode_desc_gum_health">Extra time for the molars and the gum line, 3 min 20 s: six areas of 20 s, then four more areas of 20 s. Philips recommends high intensity for this mode.</string>
+    <string name="mode_desc_deep_clean_plus">Deep clean for the whole mouth, 3 minutes: six areas of 30 s. Connected to the app it runs for 2 minutes. Philips recommends high intensity.</string>
+    <string name="mode_desc_sensitive">Gentle, soft vibrations for sensitive teeth and gums, 2 minutes. Pair it with the low intensity if the gums are irritated.</string>
+    <string name="mode_desc_tongue_care">Cleans the tongue in 20 seconds, meant for use with the TongueCare brush head.</string>
+
+    <string name="intensity_desc_low">One bar. For sensitive teeth and gums, e.g. after a dental treatment or when the gums bleed easily.</string>
+    <string name="intensity_desc_medium">Two bars. For an everyday clean with a comfortable feel.</string>
+    <string name="intensity_desc_high">Three bars. To boost your clean when your gums are healthy; the recommended level for all four modes.</string>
+
+    <string name="tip_dc_modes_title">Pick the mode for the job</string>
+    <string name="tip_dc_modes_body">Clean is the everyday mode (2 min). Take White+ (2:40) when stains bother you, Gum Health (3:20) for molars and gums, Deep Clean+ (3:00) for a thorough clean. Change the mode with the mode/intensity button while the handle is switched off, before you start.</string>
+    <string name="tip_dc_intensity_title">Which intensity for what</string>
+    <string name="tip_dc_intensity_body">High (three bars) is the recommended level for all four modes. Medium (two bars) gives an everyday clean, low (one bar) is for sensitive teeth and gums. The smart brush head picks mode and intensity automatically; you can switch intensity with the mode/intensity button only while brushing, not while paused.</string>
+    <string name="tip_dc_brushsync_title">BrushSync head detection</string>
+    <string name="tip_dc_brushsync_body">Smart brush heads have a microchip that talks to the handle. The handle then selects the mode and intensity that fit the head (e.g. White+ for a whitening head) and reminds you when to replace it.</string>
+    <string name="tip_dc_brushpacer_title">BrushPacer</string>
+    <string name="tip_dc_brushpacer_body">The BrushPacer divides the brushing time into six equal segments for six mouth sections and signals the next one with a brief pause in vibration. White+ and Gum Health add two or four more segments (20 s each) for the front teeth or the molars.</string>
+    <string name="tip_dc_easystart_title">EasyStart</string>
+    <string name="tip_dc_easystart_body">EasyStart gently rises the power over the first 14 brushings so you get used to the sonic brush. It is switched off by default on the DiamondClean 9000.</string>
+    <string name="tip_kids_title">Brushing timer for kids</string>
+    <string name="tip_kids_body">Sonicare for Kids has a 2-minute light and sound timer that makes brushing fun for children.</string>
+    <string name="tip_gen_modes_title">Choose a mode</string>
+    <string name="tip_gen_modes_body">Most Sonicare handles have two or three brushing modes. Press the mode button below the on/off button to toggle between them.</string>
+    <string name="tip_gen_quadpacer_title">QuadPacer</string>
+    <string name="tip_gen_quadpacer_body">QuadPacer beeps every 30 seconds so you divide your mouth into four sections; after 2 minutes the handle switches off by itself. In white mode it keeps going for 30 more seconds, in gum care for one more minute.</string>
+
+    <string name="tip_two_minutes_title">Brush for two minutes</string>
+    <string name="tip_two_minutes_body">Brush twice a day for about 2 minutes with fluoride toothpaste. The handle\'s timer helps you get there.</string>
+    <string name="tip_twice_a_day_title">Twice a day</string>
+    <string name="tip_twice_a_day_body">Brush last thing before bed and on one other occasion during the day. Night-time brushing is the important one.</string>
+    <string name="tip_fluoride_title">Use fluoride toothpaste</string>
+    <string name="tip_fluoride_body">Adults should use a toothpaste with at least 1,350 ppm fluoride. It helps prevent tooth decay.</string>
+    <string name="tip_no_rinse_title">Don\'t rinse after brushing</string>
+    <string name="tip_no_rinse_body">Spit out the toothpaste but skip the water. Rinsing washes away the concentrated fluoride that stays on the teeth after brushing.</string>
+    <string name="tip_gum_line_title">Brush the gum line</string>
+    <string name="tip_gum_line_body">Place the brush against the gumline at a 45-degree angle and move it gently back and forth in short strokes.</string>
+    <string name="tip_pressure_title">Press gently</string>
+    <string name="tip_pressure_body">Use a soft-bristled brush and apply gentle pressure. The ADA says this may help reduce the risk of gum injury. The handle pulses with a brief change in vibration when you press too hard.</string>
+    <string name="tip_interdental_title">Clean between teeth</string>
+    <string name="tip_interdental_body">Clean between your teeth once a day with floss or interdental brushes. Toothbrush bristles cannot reach there, and decay-causing bacteria linger. Floss before brushing.</string>
+    <string name="tip_replace_head_title">Replace the head every 3 to 4 months</string>
+    <string name="tip_replace_head_body">Worn bristles clean less well. Replace the brush head every three to four months, or sooner if the bristles are frayed. The handle counts usage and the app shows the wear.</string>
+    <string name="tip_wait_title">Wait after acidic food or drinks</string>
+    <string name="tip_wait_body">Acidic food and drinks can erode enamel. The ADA recommends waiting an hour before brushing and rinsing with water afterwards.</string>
+    <string name="tip_tongue_title">Cleaning your tongue is optional</string>
+    <string name="tip_tongue_body">The ADA says there is no evidence that brushing or scraping your tongue prevents bad breath. If you like the fresh feeling, keep it up.</string>
+    <string name="tip_dentist_title">How often to see the dentist</string>
+    <string name="tip_dentist_body">Your dentist decides how often you need a check-up. The interval can range from 3 months to 2 years, depending on your oral health.</string>
+    <string name="tip_storage_title">Let the brush dry</string>
+    <string name="tip_storage_body">Store the brush upright and let it air dry. A moist brush in a closed container promotes microbial growth.</string>
+    <string name="back">Back</string>
+
+    <!-- Analytics -->
+    <plurals name="period_days">
+        <item quantity="one">%d day</item>
+        <item quantity="other">%d days</item>
+    </plurals>
+    <string name="period_year">1 year</string>
+    <string name="analytics_summary">Summary</string>
+    <string name="analytics_sessions">Sessions</string>
+    <string name="analytics_total_time">Total time</string>
+    <string name="analytics_avg_duration">Average duration</string>
+    <string name="analytics_per_day">Sessions per day</string>
+    <string name="analytics_per_day_value">%.2f</string>
+    <string name="analytics_days_with">Days with brushing</string>
+    <string name="analytics_streak_current">Current streak</string>
+    <string name="analytics_streak_max">Longest streak</string>
+    <string name="analytics_longest">Longest session</string>
+    <string name="analytics_shortest">Shortest session</string>
+    <string name="analytics_daily_title">Sessions per day</string>
+    <string name="analytics_weekly_title">Sessions per week</string>
+    <plurals name="analytics_weekday_basis">
+        <item quantity="one">Average over %d observed day</item>
+        <item quantity="other">Average over %d observed days</item>
+    </plurals>
+    <string name="analytics_weekday_title">Average per weekday</string>
+    <string name="analytics_modes_title">Modes and intensity</string>
+    <string name="analytics_pressure_title">Pressure</string>
+    <string name="analytics_pressure_sessions">Sessions with too much pressure</string>
+    <string name="analytics_pressure_time">Total time too hard</string>
+    <string name="analytics_recent">All sessions</string>
+
+    <!-- Notifications -->
+    <string name="notif_brushing_channel_name">Brushing session</string>
+    <string name="notif_brushing_channel_desc">Shows the remaining time and pressure while a brushing session is running.</string>
+    <string name="notif_brushing_title">Brushing</string>
+    <string name="notif_remaining">%1$d:%2$02d left</string>
+    <string name="notif_battery">Battery %d%%</string>
+    <plurals name="notif_head_left">
+        <item quantity="one">%d session left</item>
+        <item quantity="other">%d sessions left</item>
+    </plurals>
+
+    <!-- Battery -->
+    <string name="stale_from_last_session">Not connected right now. Showing the values from the last session.</string>
+    <string name="battery_title">Battery</string>
+    <string name="battery_forecast">At the current drain (%.1f %% per day) the charge reminder fires around %s.</string>
+    <string name="battery_forecast_none">Charge prediction needs a few days of history.</string>
+    <string name="battery_charge_soon">Charge the brush soon.</string>
+    <string name="ha_scan_qr">Scan QR code</string>
+    <string name="debug_last_crash">Last crash</string>
+    <string name="debug_no_crash">No crash recorded.</string>
+    <string name="debug_copy">Copy debug report</string>
+    <string name="debug_copied">Debug report copied</string>
+    <string name="ha_state_checked">Connection works%1$s</string>
+    <string name="error_not_configured">Home Assistant is not configured</string>
+    <string name="error_service_not_running">Not connected to the brush right now</string>
+    <string name="error_network">Connection failed: %1$s</string>
+    <plurals name="ha_state_imported">
+        <item quantity="one">Imported %1$d session and %2$d habits</item>
+        <item quantity="other">Imported %1$d sessions and %2$d habits</item>
+    </plurals>
+    <plurals name="ha_state_exported">
+        <item quantity="one">Pushed %1$d session, %2$d habits and %3$d brush heads</item>
+        <item quantity="other">Pushed %1$d sessions, %2$d habits and %3$d brush heads</item>
+    </plurals>
+    <string name="brushing_progress_value">Brushing progress: %1$d%%</string>
+    <string name="pressure_live_value">%1$s · %2$s</string>
+    <string name="tip_source_link">Source: %1$s</string>
+</resources>

@@ -1,0 +1,26 @@
+Categories:
+  - Sports & Health
+  - Habit Tracker
+License: GPL-3.0-or-later
+AuthorName: Tobias Görgens
+SourceCode: https://github.com/TobiPeterG/brush-companion
+IssueTracker: https://github.com/TobiPeterG/brush-companion/issues
+Changelog: https://github.com/TobiPeterG/brush-companion/releases
+
+AutoName: Brush Companion
+
+RepoType: git
+Repo: https://github.com/TobiPeterG/brush-companion.git
+
+Builds:
+  - versionName: '0.1'
+    versionCode: 1
+    commit: %%COMMIT%% # full hash of the v0.1 tag, see README -> Releases
+    subdir: app
+    gradle:
+      - yes
+
+AutoUpdateMode: Version
+UpdateCheckMode: Tags ^v[0-9.]+$
+CurrentVersion: '0.1'
+CurrentVersionCode: 1

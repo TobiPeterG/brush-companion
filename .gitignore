@@ -1,0 +1,11 @@
+.gradle/
+.idea/
+.kotlin/
+**/build/
+*.iml
+local.properties
+__pycache__/
+*.pyc
+*.keystore
+*.jks
+homeassistant/

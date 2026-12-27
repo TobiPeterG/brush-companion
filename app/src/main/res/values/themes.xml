@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Only used for the window background before Compose draws; colours come from Compose Material 3. -->
+    <style name="Theme.BrushCompanion" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">#FAFDF9</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+</resources>

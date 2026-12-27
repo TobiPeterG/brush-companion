@@ -1,0 +1,400 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="app_name">Brush Companion</string>
+
+    <string name="notif_channel_name">Zahnbürsten-Verbindung</string>
+    <string name="notif_channel_desc">Hält die Bluetooth-Verbindung zur Zahnbürste, um Putzsitzungen aufzuzeichnen.</string>
+    <string name="notif_title">Zahnbürste verbunden</string>
+
+    <!-- Pairing -->
+    <string name="pair_title">Zahnbürste verbinden</string>
+    <string name="pair_subtitle">Brush Companion liest deine Putzsitzungen direkt über Bluetooth. Keine Cloud, kein Konto.</string>
+    <string name="pair_step_permissions">1 — Bluetooth-Zugriff erlauben</string>
+    <string name="pair_step_scan">2 — Zahnbürste suchen und koppeln</string>
+    <string name="pair_grant">Berechtigungen erteilen</string>
+    <string name="pair_granted">Berechtigungen erteilt</string>
+    <string name="pair_search">Zahnbürste suchen</string>
+    <string name="pair_searching">Suche läuft …</string>
+    <string name="pair_not_found">Keine Zahnbürste gefunden. Achte darauf, dass sie wach ist (hochheben oder Knopf drücken) und nah am Handy liegt.</string>
+    <string name="pair_success">%s verbunden. Die Bürste ist gekoppelt.</string>
+    <string name="pair_failed">Verbindung fehlgeschlagen. Bitte erneut versuchen.</string>
+    <string name="pair_hint">Die Bürste sendet nur kurz nach dem Hochheben. Halte das Handy nah dran.</string>
+    <string name="pair_bond_hint">Wenn Android nach dem Koppeln fragt, bestätige den Dialog.</string>
+
+    <!-- Home -->
+    <string name="ha_banner_title">Mit Home Assistant verbinden</string>
+    <string name="ha_banner_sub">Sitzungen mit Home Assistant synchronisieren und vorhandene Daten übernehmen.</string>
+    <string name="ha_connect">Verbinden</string>
+    <string name="ha_ignore">Ignorieren</string>
+    <string name="ha_url">Basis-URL (z. B. http://192.168.1.10:8123)</string>
+    <string name="ha_token">Long-lived Access Token</string>
+    <string name="ha_save">Speichern und verbinden</string>
+
+    <string name="status_connected">Verbunden</string>
+    <string name="status_connecting">Verbinde …</string>
+    <string name="status_disconnected">Nicht verbunden</string>
+    <string name="handle_state_off">Aus</string>
+    <string name="handle_state_standby">Standby</string>
+    <string name="handle_state_run">Putzt</string>
+    <string name="handle_state_charge">Lädt</string>
+    <string name="handle_state_shutdown">Fährt herunter</string>
+    <string name="handle_state_brushing">Putzt</string>
+    <string name="handle_state_paused">Pausiert</string>
+    <string name="handle_state_complete">Sitzung abgeschlossen</string>
+    <string name="handle_state_aborted">Sitzung abgebrochen</string>
+
+    <string name="mode_clean">Clean</string>
+    <string name="mode_white_plus">White+</string>
+    <string name="mode_gum_health">Gum Health</string>
+    <string name="mode_deep_clean_plus">Deep Clean+</string>
+    <string name="mode_sensitive">Sensitive</string>
+    <string name="mode_tongue_care">Tongue Care</string>
+    <string name="intensity_low">Niedrig</string>
+    <string name="intensity_medium">Mittel</string>
+    <string name="intensity_high">Hoch</string>
+
+    <string name="battery">Akku</string>
+    <string name="mode_label">Modus</string>
+    <string name="intensity_label">Intensität</string>
+
+    <string name="today">Heute</string>
+    
+    <string name="last7">Letzte 7 Tage</string>
+    <string name="total_sessions">Sitzungen gesamt</string>
+
+    <string name="insights_title">Hinweise</string>
+    <string name="insight_brush_goal_title">%d× täglich putzen</string>
+    <string name="insight_brush_twice_body">Zahnärztliche Fachgesellschaften empfehlen zweimal täglich zwei Minuten, morgens und vor dem Schlafengehen.</string>
+    <string name="insight_brush_goal_done">Du hast heute %d× geputzt. Weiter so.</string>
+    <plurals name="insight_brush_goal_open">
+        <item quantity="one">Du hast heute %1$d× geputzt. Noch %2$d Sitzung bis zum Tagesziel.</item>
+        <item quantity="other">Du hast heute %1$d× geputzt. Noch %2$d Sitzungen bis zum Tagesziel.</item>
+    </plurals>
+    <string name="insight_two_minutes_title">Volle zwei Minuten</string>
+    <string name="insight_two_minutes_body">Zwei Minuten pro Sitzung sind der belegte Standard. Deine letzte Sitzung dauerte %d s.</string>
+    <string name="insight_pressure_title">Auf den Druck achten</string>
+    <string name="insight_pressure_body">Deine letzte Sitzung hatte %d s zu hohen Druck. Zu starkes Putzen schadet Zahnschmelz und Zahnfleisch.</string>
+    <string name="insight_floss_title">Zahnzwischenräume</string>
+    <string name="insight_floss_body">Zahnseide oder Interdentalbürsten einmal täglich entfernen Plaque zwischen den Zähnen, wo die Bürste nicht hinkommt.</string>
+    <string name="insight_floss_done">Heute Zahnseide benutzt.</string>
+    <string name="insight_floss_open">Heute noch keine Zahnseide benutzt.</string>
+    <string name="insight_head_title">Alter des Bürstenkopfs</string>
+    <string name="insight_head_body">Bürstenköpfe sollten alle 3 Monate oder bei 100%% Verschleiß ersetzt werden. Aktuell: %d%%.</string>
+    <string name="insight_streak_title">Regelmäßigkeit</string>
+    
+
+    <string name="habits_title">Tägliche Gewohnheiten</string>
+    <string name="habit_floss">Zahnseide</string>
+    <string name="habit_mouthwash">Mundspülung</string>
+    <string name="habit_interdental">Interdentalbürste</string>
+    <string name="habits_hint">Tippen zum Abhaken für heute.</string>
+
+    <string name="recent_sessions">Letzte Sitzungen</string>
+    <string name="no_sessions">Noch keine Sitzungen. Putze und die App zeichnet es auf.</string>
+    <string name="source_ha">HA</string>
+    <string name="session_ignore">Sitzung ignorieren</string>
+    <string name="session_ignored">ignoriert</string>
+    <string name="session_ignore_title">Sitzung ignorieren?</string>
+    <string name="session_ignore_body">Die Sitzung bleibt in der Liste, zählt aber nicht mehr in der Statistik (Serien, Durchschnitte, Diagramme).</string>
+    <string name="session_ignore_confirm">Ja, ignorieren</string>
+    <string name="session_restore">Sitzung wiederherstellen</string>
+    <string name="session_restore_title">Sitzung wiederherstellen?</string>
+    <string name="session_restore_body">Die Sitzung zählt wieder in der Statistik mit.</string>
+    <string name="session_restore_confirm">Ja, wiederherstellen</string>
+    <string name="session_ignore_cancel">Abbrechen</string>
+
+    <string name="settings">Einstellungen</string>
+    <string name="settings_paired">Gekoppelte Bürste</string>
+    <string name="settings_unpair">Entkoppeln</string>
+    <string name="settings_ha_connected">Home Assistant: verbunden</string>
+    <string name="settings_ha_not">Home Assistant: nicht verbunden</string>
+
+    <string name="permissions_needed">Bluetooth-Berechtigung ist nötig, um die Zahnbürste zu finden.</string>
+
+    <!-- Brush head card -->
+    <string name="brushhead_title">Bürstenkopf</string>
+    <string name="brushhead_none">Kein Bürstenkopf am Handstück erkannt.</string>
+    <string name="brushhead_wear_of">%1$d%% verbraucht</string>
+    
+    <string name="brushhead_usage_seconds">%1$d s von %2$d s</string>
+    <string name="brushhead_serial">Serie %s</string>
+    <string name="brushhead_replaced_hint">Neuer Kopf? Das Handstück meldet die neue Seriennummer wenige Sekunden nach dem Aufstecken.</string>
+    <string name="brushhead_type_adaptive_clean">Adaptive Clean</string>
+    <string name="brushhead_type_adaptive_white">Adaptive White</string>
+    <string name="brushhead_type_adaptive_gums">Adaptive Gums</string>
+    <string name="brushhead_type_tongue_clean">Tongue Clean</string>
+    <string name="brushhead_type_premium_all_in_one">All-in-One</string>
+    <string name="brushhead_type_sensitive">Sensitive</string>
+    <string name="brushhead_type_non_rfid">Ohne NFC-Chip</string>
+
+    <!-- Live sensors -->
+    <string name="pressure_live">Druck</string>
+    <string name="pressure_ok">OK</string>
+    <string name="pressure_optimal">Optimal</string>
+    <string name="pressure_too_high">Zu viel Druck</string>
+    <string name="pressure_session_time">%1$.1f s zu hart in dieser Sitzung</string>
+    <string name="temperature_label">Handstück</string>
+    <string name="motor_runtime">Motorlaufzeit</string>
+    <string name="session_counter">Sitzungen am Handstück</string>
+    <string name="handle_clock">Handstück-Uhr</string>
+    <string name="handle_clock_unset">nicht gestellt</string>
+
+    <string name="device_title">Gerät</string>
+    <string name="device_serial">Serie</string>
+    <string name="device_firmware">Firmware</string>
+    <string name="device_hardware">Hardware</string>
+    <string name="device_manufacturer">Hersteller</string>
+    <string name="device_model">Modell</string>
+    <string name="device_errors">Fehler</string>
+    <string name="device_errors_none">keine</string>
+    <string name="device_errors_persistent">persistent 0x%1$X</string>
+    <string name="device_settings">Einstellungen</string>
+    <string name="settings_adaptive">Adaptive Intensität</string>
+    <string name="settings_scrubbing">Scrubbing-Feedback</string>
+    <string name="settings_pressure_feedback">Druck-Feedback</string>
+    <string name="device_quadpacer">QuadPacer-Segment</string>
+    <string name="device_easy_start">Easy-Start-Stufe</string>
+    <string name="history_load">Gespeicherte Sitzungen von der Bürste laden</string>
+    <string name="history_loading">Lade …</string>
+    
+
+    <string name="rawlog_title">Rohdaten</string>
+    <string name="rawlog_clear">Leeren</string>
+    <string name="rawlog_hint">Zuletzt empfangene Rohbytes je Characteristic (Hex) – mit den dekodierten Werten oben vergleichen. Liegt auch in Logcat unter Tag BleRaw.</string>
+
+    <string name="imu_label">IMU</string>
+    <string name="imu_rest">1 g roh (in Ruhe kalibriert)</string>
+
+    <!-- Formatting und allgemeine Werte -->
+    <string name="value_unknown">—</string>
+    <string name="loading">…</string>
+    <string name="duration_min_s">%1$d min %2$d s</string>
+    <string name="duration_s">%1$d s</string>
+    <string name="runtime_h_min">%1$d h %2$d min</string>
+    <string name="temperature_celsius">%1$.1f °C</string>
+    <string name="battery_percent">%1$d%%</string>
+    <string name="brushing_progress_a11y">Putzfortschritt: %1$d%%</string>
+    <string name="sessions_count">%1$d×</string>
+    
+    <string name="rawlog_entry">%1$s · %2$s ×%3$d</string>
+
+    <plurals name="sessions_last7">
+        <item quantity="one">%d Sitzung</item>
+        <item quantity="other">%d Sitzungen</item>
+    </plurals>
+
+    <plurals name="brushhead_sessions_left">
+        <item quantity="one">≈ %d Sitzung übrig</item>
+        <item quantity="other">≈ %d Sitzungen übrig</item>
+    </plurals>
+    <plurals name="brushhead_history">
+        <item quantity="one">%d Kopf erfasst</item>
+        <item quantity="other">%d Köpfe erfasst</item>
+    </plurals>
+    <string name="last7_total">Gesamt diese Woche: %s</string>
+    <string name="settings_import">Von Home Assistant importieren</string>
+    <string name="settings_export">Nach Home Assistant exportieren</string>
+
+    <plurals name="streak_days" tools:ignore="Typos">
+        <item quantity="one">%d Tag in Folge</item>
+        <item quantity="other">%d Tage in Folge</item>
+    </plurals>
+    <plurals name="insight_streak_body" tools:ignore="Typos">
+        <item quantity="one">Du hast %d Tag in Folge geputzt. Routine zählt mehr als Intensität.</item>
+        <item quantity="other">Du hast %d Tage in Folge geputzt. Routine zählt mehr als Intensität.</item>
+    </plurals>
+    <plurals name="history_loaded">
+        <item quantity="one">%d Sitzung geladen</item>
+        <item quantity="other">%d Sitzungen geladen</item>
+    </plurals>
+
+    <!-- Navigation -->
+    <string name="tab_home">Start</string>
+    <string name="tab_analytics">Statistik</string>
+    <string name="tab_tips">Tipps</string>
+
+    <!-- Einstellungen -->
+    <string name="settings_goals">Ziele &amp; Gewohnheiten</string>
+    <string name="settings_goals_sub">Gewohnheiten und Putzziele</string>
+    <string name="settings_permissions">Berechtigungen</string>
+    <string name="settings_permissions_sub">Benötigter Zugriff und wofür</string>
+    <string name="perm_section_runtime">Laufzeit-Berechtigungen</string>
+    <string name="perm_section_install">Bei der Installation automatisch erteilt</string>
+    <string name="perm_granted">Erteilt</string>
+    <string name="perm_not_granted">Nicht erteilt</string>
+    <string name="perm_grant">Erteilen</string>
+    <string name="perm_bluetooth_scan_title">Bluetooth-Scan (Geräte in der Nähe)</string>
+    <string name="perm_bluetooth_scan_purpose">Findet die Zahnbürste zum Koppeln und lässt das Handy im Hintergrund merken, wenn die Bürste sich meldet. Der Standort wird nicht verwendet.</string>
+    <string name="perm_bluetooth_connect_title">Bluetooth-Verbindung</string>
+    <string name="perm_bluetooth_connect_purpose">Baut die Verbindung zur gekoppelten Bürste auf und liest ihre Daten: Status, Sitzungen, Bürstenkopf.</string>
+    <string name="perm_notifications_title">Benachrichtigungen</string>
+    <string name="perm_notifications_purpose">Zeigt die Benachrichtigung der kurzen Verbindung und den Putzfortschritt. Ohne sie funktioniert die App weiter, die Benachrichtigungen erscheinen nur nicht.</string>
+    <string name="perm_companion_title">Begleitgerät-Verknüpfung</string>
+    <string name="perm_companion_purpose">Erlaubt Android, die Verbindung im Hintergrund zu starten, wenn die Bürste sich meldet, ohne dass ständig ein Dienst läuft. Wird beim Koppeln eingerichtet.</string>
+    <string name="perm_companion_failed">Die Verknüpfung konnte nicht eingerichtet werden. Prüfe, ob die App Geräte in der Nähe finden darf, und versuche es erneut.</string>
+    <string name="perm_companion_action">Einrichten</string>
+    <string name="perm_internet_title">Internet</string>
+    <string name="perm_internet_purpose">Nur für die optionale Synchronisierung mit Home Assistant.</string>
+    <string name="perm_foreground_title">Vordergrunddienst (verbundenes Gerät)</string>
+    <string name="perm_foreground_purpose">Hält die Verbindung zur Bürste am Leben, während die App im Hintergrund ist. Der Dienst läuft nur bei bestehender Verbindung und beendet sich selbst; seine dauerhafte Benachrichtigung ist das sichtbare Zeichen dafür.</string>
+    <string name="perm_boot_title">Start nach Neustart</string>
+    <string name="perm_boot_purpose">Nach einem Neustart oder App-Update muss der Hintergrund-Scan für die Bürste wieder registriert werden.</string>
+    <string name="perm_notes_hint">Wurde eine Berechtigung dauerhaft abgelehnt, zeigt Android keinen Dialog mehr. Erlaube sie in den Systemeinstellungen der App.</string>
+    <string name="perm_open_system_settings">App-Einstellungen im System öffnen</string>
+    <string name="perm_notes_title">Hintergrund und Akku</string>
+    <string name="perm_notes_body">Eine Ausnahme von der Akku-Optimierung wird nicht angefordert. Zwischen den Putzsitzungen läuft kein Dienst; ein Bluetooth-Scan in der Hardware weckt die App nur, wenn die Bürste sich meldet. Der Vordergrunddienst existiert nur für die Dauer einer Verbindung und endet nach spätestens 90 Sekunden ohne Putzen.</string>
+    <string name="settings_ha">Home Assistant</string>
+    <string name="settings_about">Über</string>
+    <string name="settings_about_sub">Version und Debug-Informationen</string>
+    <string name="about_version">Version %1$s (%2$d)</string>
+    <string name="about_description">Liest deine Zahnbürste direkt per Bluetooth. Keine Cloud, kein Konto.</string>
+    <string name="debug_title">Debug</string>
+    <string name="debug_sub">Rohes Bluetooth-Log und letzter Absturz</string>
+
+    <string name="goals_habits_title">Getrackte Gewohnheiten</string>
+    <string name="goals_habits_hint">Aktivierte Gewohnheiten erscheinen auf dem Startbildschirm und in den Hinweisen.</string>
+    <string name="goals_brushing_title">Putzziele</string>
+    <string name="goals_daily_count">Sitzungen pro Tag</string>
+    <string name="goals_min_session">Minimale Sitzungsdauer</string>
+    <string name="goals_day_title">Tagesgrenze</string>
+    <string name="goals_day_start">Putz-Tag beginnt um</string>
+    <string name="goals_day_start_time">%1$02d:00</string>
+    <string name="goals_day_hint">Putzen nach Mitternacht zählt bis zu dieser Uhrzeit für den Vortag. 00:00 bedeutet Wechsel um Mitternacht.</string>
+
+    <string name="ha_test">Verbindung testen</string>
+    <string name="ha_disconnect">Trennen</string>
+    <string name="ha_setup_intro">Verbinde Brush Companion mit deinem Home Assistant, um Sitzungen, Gewohnheiten und Bürstenkopfdaten zu synchronisieren und vorhandene Daten zu importieren.</string>
+    <string name="ha_setup_instructions">1. Installiere die Brush-Companion-Integration von https://github.com/TobiPeterG/brush-companion-ha in deinem Home Assistant und starte es neu.\n2. Füge die Integration unter Einstellungen → Geräte &amp; Dienste → Integration hinzufügen → Brush Companion hinzu.\n3. Öffne in Home Assistant dein Profil → Sicherheit → Langfristige Zugriffstoken und erstelle eines.\n4. Gib hier die Basis-URL deiner Instanz (z. B. http://192.168.1.10:8123) und das Token ein.</string>
+
+    <!-- Tipps & Tricks -->
+    <string name="tips_tab_general">Mundgesundheit</string>
+    <string name="tips_tab_device">Deine Bürste</string>
+    <string name="tips_of_the_day">Tipp des Tages</string>
+    <string name="tips_learn_more">Mehr erfahren</string>
+
+    <string name="device_family_diamondclean9000">DiamondClean 9000</string>
+    <string name="device_family_kids">Sonicare für Kinder</string>
+    <string name="device_family_generic">Sonicare</string>
+
+    <string name="mode_desc_clean">Alltagsreinigung, 2 Minuten: sechs Mundbereiche, je 20 Sekunden.</string>
+    <string name="mode_desc_white_plus">Entfernt Oberflächenverfärbungen und poliert die Frontzähne, 2 Min. 40 s: sechs Bereiche à 20 s, danach zwei weitere Politur-Abschnitte à 20 s an den Frontzähnen.</string>
+    <string name="mode_desc_gum_health">Mehr Zeit für die Backenzähne und den Zahnfleischrand, 3 Min. 20 s: sechs Bereiche à 20 s, danach vier weitere Bereiche à 20 s. Philips empfiehlt für diesen Modus hohe Intensität.</string>
+    <string name="mode_desc_deep_clean_plus">Tiefenreinigung für den ganzen Mund, 3 Minuten: sechs Bereiche à 30 s. Mit der App verbunden läuft er 2 Minuten. Philips empfiehlt hohe Intensität.</string>
+    <string name="mode_desc_sensitive">Sanfte Vibrationen für empfindliche Zähne und Zahnfleisch, 2 Minuten. Bei gereiztem Zahnfleisch mit niedriger Intensität kombinieren.</string>
+    <string name="mode_desc_tongue_care">Reinigt die Zunge in 20 Sekunden, gedacht für den TongueCare-Bürstenkopf.</string>
+
+    <string name="intensity_desc_low">Ein Balken. Für empfindliche Zähne und Zahnfleisch, z. B. nach einer Zahnbehandlung oder wenn das Zahnfleisch leicht blutet.</string>
+    <string name="intensity_desc_medium">Zwei Balken. Für die tägliche Reinigung mit angenehmem Gefühl.</string>
+    <string name="intensity_desc_high">Drei Balken. Für mehr Reinigungskraft bei gesundem Zahnfleisch; die empfohlene Stufe für alle vier Modi.</string>
+
+    <string name="tip_dc_modes_title">Den passenden Modus wählen</string>
+    <string name="tip_dc_modes_body">Clean ist der Alltagsmodus (2 Min.). White+ (2:40) nimmst du, wenn Verfärbungen stören, Gum Health (3:20) für Backenzähne und Zahnfleisch, Deep Clean+ (3:00) für eine gründliche Reinigung. Den Modus wählst du mit der Modus/Intensität-Taste, während das Handstück ausgeschaltet ist, also vor dem Putzen.</string>
+    <string name="tip_dc_intensity_title">Welche Intensität wofür</string>
+    <string name="tip_dc_intensity_body">Hoch (drei Balken) ist die empfohlene Stufe für alle vier Modi. Mittel (zwei Balken) ergibt eine Alltagsreinigung, niedrig (ein Balken) ist für empfindliche Zähne und Zahnfleisch. Der intelligente Bürstenkopf wählt Modus und Intensität automatisch; die Intensität änderst du mit der Modus/Intensität-Taste nur während des Putzens, nicht in der Pause.</string>
+    <string name="tip_dc_brushsync_title">BrushSync-Kopferkennung</string>
+    <string name="tip_dc_brushsync_body">Intelligente Bürstenköpfe haben einen Mikrochip und kommunizieren mit dem Handstück. Das Handstück wählt dann den passenden Modus und die Intensität für den Kopf (z. B. White+ für einen Aufhell-Kopf) und erinnert an den Wechsel.</string>
+    <string name="tip_dc_brushpacer_title">BrushPacer</string>
+    <string name="tip_dc_brushpacer_body">Der BrushPacer teilt die Putzzeit in sechs gleich lange Abschnitte für sechs Mundbereiche und kündigt den nächsten mit einer kurzen Vibrationspause an. White+ und Gum Health hängen zwei bzw. vier weitere Abschnitte (je 20 s) für die Frontzähne oder die Backenzähne an.</string>
+    <string name="tip_dc_easystart_title">EasyStart</string>
+    <string name="tip_dc_easystart_body">EasyStart steigert die Leistung über die ersten 14 Putzvorgänge sanft, damit du dich an die Schallzahnbürste gewöhnst. Bei der DiamondClean 9000 ist es standardmäßig ausgeschaltet.</string>
+    <string name="tip_kids_title">Putz-Timer für Kinder</string>
+    <string name="tip_kids_body">Sonicare for Kids hat einen 2-Minuten-Timer mit Licht und Tönen, der Kindern das Putzen spaßig macht.</string>
+    <string name="tip_gen_modes_title">Modus wählen</string>
+    <string name="tip_gen_modes_body">Die meisten Sonicare-Handstücke haben zwei oder drei Putzmodi. Mit der Modus-Taste unter der Ein/Aus-Taste wechselst du zwischen ihnen.</string>
+    <string name="tip_gen_quadpacer_title">QuadPacer</string>
+    <string name="tip_gen_quadpacer_body">QuadPacer piept alle 30 Sekunden, damit du deinen Mund in vier Bereiche aufteilst; nach 2 Minuten schaltet das Handstück von selbst ab. Im White-Modus putzt es 30 Sekunden weiter, im Gum-Care-Modus eine Minute länger.</string>
+
+    <string name="tip_two_minutes_title">Zwei Minuten putzen</string>
+    <string name="tip_two_minutes_body">Putze zweimal täglich etwa 2 Minuten mit Fluoridzahnpasta. Der Timer des Handstücks hilft dir dabei.</string>
+    <string name="tip_twice_a_day_title">Zweimal am Tag</string>
+    <string name="tip_twice_a_day_body">Putze zuletzt vor dem Schlafengehen und ein weiteres Mal tagsüber. Die Putzrunde vor dem Schlafengehen ist die wichtigste.</string>
+    <string name="tip_fluoride_title">Fluoridzahnpasta verwenden</string>
+    <string name="tip_fluoride_body">Erwachsene sollten eine Zahnpasta mit mindestens 1.350 ppm Fluorid verwenden. Das hilft gegen Karies.</string>
+    <string name="tip_no_rinse_title">Nach dem Putzen nicht ausspülen</string>
+    <string name="tip_no_rinse_body">Ausspucken, aber das Wasser weglassen. Ausspülen wäscht das konzentrierte Fluorid weg, das nach dem Putzen auf den Zähnen bleibt.</string>
+    <string name="tip_gum_line_title">Am Zahnfleischrand putzen</string>
+    <string name="tip_gum_line_body">Setze die Bürste im 45-Grad-Winkel an den Zahnfleischrand und bewege sie vorsichtig in kurzen Strichen hin und her.</string>
+    <string name="tip_pressure_title">Sanft drücken</string>
+    <string name="tip_pressure_body">Nimm eine weiche Bürste und übe nur sanften Druck aus. Laut ADA kann das helfen, das Risiko von Zahnfleischverletzungen zu senken. Bei zu starkem Druck pulsiert das Handstück mit einer kurzen Änderung der Vibration.</string>
+    <string name="tip_interdental_title">Zahnzwischenräume reinigen</string>
+    <string name="tip_interdental_body">Reinige die Zahnzwischenräume einmal täglich mit Zahnseide oder Interdentalbürsten. Die Borsten der Zahnbürste kommen dort nicht hin, und kariesverursachende Bakterien bleiben sitzen. Zahnseide ist am besten vor dem Putzen zu benutzen.</string>
+    <string name="tip_replace_head_title">Bürstenkopf alle 3 bis 4 Monate wechseln</string>
+    <string name="tip_replace_head_body">Abgenutzte Borsten reinigen schlechter. Wechsle den Bürstenkopf alle drei bis vier Monate, oder früher wenn die Borsten ausgefranst sind. Das Handstück zählt die Nutzung und die App zeigt den Verschleiß.</string>
+    <string name="tip_wait_title">Nach saurer Kost warten</string>
+    <string name="tip_wait_body">Säurehaltige Speisen und Getränke können den Zahnschmelz angreifen. Die ADA empfiehlt, eine Stunde vor dem Putzen zu warten und danach den Mund mit Wasser zu spülen.</string>
+    <string name="tip_tongue_title">Zunge reinigen ist optional</string>
+    <string name="tip_tongue_body">Laut ADA gibt es keinen Beleg dafür, dass Bürsten oder Schaben der Zunge Mundgeruch verhindert. Wenn du das frische Gefühl magst, mach weiter so.</string>
+    <string name="tip_dentist_title">Wie oft zum Zahnarzt</string>
+    <string name="tip_dentist_body">Dein Zahnarzt entscheidet, wie oft du zur Kontrolle musst. Das Intervall reicht je nach Mundgesundheit von 3 Monaten bis zu 2 Jahren.</string>
+    <string name="tip_storage_title">Bürste trocknen lassen</string>
+    <string name="tip_storage_body">Lagere die Bürste aufrecht und lass sie an der Luft trocknen. Eine feuchte Bürste in einem geschlossenen Behälter fördert das Wachstum von Keimen.</string>
+    <string name="back">Zurück</string>
+
+    <!-- Statistik -->
+    <plurals name="period_days">
+        <item quantity="one">%d Tag</item>
+        <item quantity="other">%d Tage</item>
+    </plurals>
+    <string name="period_year">1 Jahr</string>
+    <string name="analytics_summary">Übersicht</string>
+    <string name="analytics_sessions">Sitzungen</string>
+    <string name="analytics_total_time">Gesamtzeit</string>
+    <string name="analytics_avg_duration">Durchschnittliche Dauer</string>
+    <string name="analytics_per_day">Sitzungen pro Tag</string>
+    <string name="analytics_per_day_value">%.2f</string>
+    <string name="analytics_days_with">Tage mit Putzen</string>
+    <string name="analytics_streak_current">Aktuelle Serie</string>
+    <string name="analytics_streak_max">Längste Serie</string>
+    <string name="analytics_longest">Längste Sitzung</string>
+    <string name="analytics_shortest">Kürzeste Sitzung</string>
+    <string name="analytics_daily_title">Sitzungen pro Tag</string>
+    <string name="analytics_weekly_title">Sitzungen pro Woche</string>
+    <plurals name="analytics_weekday_basis">
+        <item quantity="one">Durchschnitt über %d erfassten Tag</item>
+        <item quantity="other">Durchschnitt über %d erfasste Tage</item>
+    </plurals>
+    <string name="analytics_weekday_title">Durchschnitt pro Wochentag</string>
+    <string name="analytics_modes_title">Modi und Intensität</string>
+    <string name="analytics_pressure_title">Druck</string>
+    <string name="analytics_pressure_sessions">Sitzungen mit zu viel Druck</string>
+    <string name="analytics_pressure_time">Gesamtzeit zu hart</string>
+    <string name="analytics_recent">Alle Sitzungen</string>
+
+    <!-- Benachrichtigungen -->
+    <string name="notif_brushing_channel_name">Putzen läuft</string>
+    <string name="notif_brushing_channel_desc">Zeigt die verbleibende Zeit und den Druck während einer Putzsitzung.</string>
+    <string name="notif_brushing_title">Putzen</string>
+    <string name="notif_remaining">noch %1$d:%2$02d</string>
+    <string name="notif_battery">Akku %d%%</string>
+    <plurals name="notif_head_left">
+        <item quantity="one">noch %d Sitzung</item>
+        <item quantity="other">noch %d Sitzungen</item>
+    </plurals>
+
+    <!-- Akku -->
+    <string name="stale_from_last_session">Gerade keine Zahnbürste verbunden. Angezeigt werden die Werte der letzten Sitzung.</string>
+    <string name="battery_title">Akku</string>
+    <string name="battery_forecast">Bei derzeit %.1f %% pro Tag ist das Laden etwa am %s fällig.</string>
+    <string name="battery_forecast_none">Die Lade-Prognose braucht einige Tage Verlauf.</string>
+    <string name="battery_charge_soon">Die Bürste bald laden.</string>
+    <string name="ha_scan_qr">QR-Code scannen</string>
+    <string name="debug_last_crash">Letzter Absturz</string>
+    <string name="debug_no_crash">Kein Absturz gespeichert.</string>
+    <string name="debug_copy">Debug-Bericht kopieren</string>
+    <string name="debug_copied">Debug-Bericht kopiert</string>
+    <string name="ha_state_checked">Verbindung funktioniert%1$s</string>
+    <string name="error_not_configured">Home Assistant ist nicht eingerichtet</string>
+    <string name="error_service_not_running">Momentan keine Verbindung zur Bürste</string>
+    <string name="error_network">Verbindung fehlgeschlagen: %1$s</string>
+    <plurals name="ha_state_imported">
+        <item quantity="one">%1$d Sitzung und %2$d Gewohnheiten importiert</item>
+        <item quantity="other">%1$d Sitzungen und %2$d Gewohnheiten importiert</item>
+    </plurals>
+    <plurals name="ha_state_exported">
+        <item quantity="one">%1$d Sitzung, %2$d Gewohnheiten und %3$d Bürstenköpfe übertragen</item>
+        <item quantity="other">%1$d Sitzungen, %2$d Gewohnheiten und %3$d Bürstenköpfe übertragen</item>
+    </plurals>
+    <string name="brushing_progress_value">Putzfortschritt: %1$d%%</string>
+    <string name="pressure_live_value">%1$s · %2$s</string>
+    <string name="tip_source_link">Quelle: %1$s</string>
+</resources>

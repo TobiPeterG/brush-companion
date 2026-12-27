@@ -1,0 +1,1 @@
+Sonicare-Zahnbürste mit Home Assistant verbinden

@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -159,7 +160,7 @@ fun PermissionsScreen(nav: NavHostController) {
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
-        TextButton(
+        OutlinedButton(
             onClick = {
                 context.startActivity(
                     Intent(
@@ -168,7 +169,6 @@ fun PermissionsScreen(nav: NavHostController) {
                     )
                 )
             },
-            contentPadding = PaddingValues(0.dp),
         ) {
             Text(stringResource(R.string.perm_open_system_settings))
         }

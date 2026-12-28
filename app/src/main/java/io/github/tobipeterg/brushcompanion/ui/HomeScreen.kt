@@ -8,6 +8,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.navigation.NavHostController
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.runtime.getValue
@@ -27,6 +28,7 @@ import io.github.tobipeterg.brushcompanion.ui.home.Last7Chart
 import io.github.tobipeterg.brushcompanion.ui.home.LiveStatusCard
 import io.github.tobipeterg.brushcompanion.ui.home.SectionTitle
 import io.github.tobipeterg.brushcompanion.ui.home.SessionRow
+import io.github.tobipeterg.brushcompanion.ui.home.SessionWeekNav
 import io.github.tobipeterg.brushcompanion.ui.home.StatsRow
 import io.github.tobipeterg.brushcompanion.ui.home.TipOfDayCard
 import io.github.tobipeterg.brushcompanion.data.DeviceFamilies
@@ -37,11 +39,15 @@ import io.github.tobipeterg.brushcompanion.ui.nav.Routes
 fun HomeScreen(vm: AppViewModel, nav: NavHostController) {
     val state by vm.brushState.collectAsStateWithLifecycle()
     val home by vm.homeData.collectAsStateWithLifecycle()
+    val week by vm.weekView.collectAsStateWithLifecycle()
     val showBanner by vm.showHaBanner.collectAsStateWithLifecycle()
     val deviceName by vm.deviceName.collectAsStateWithLifecycle()
     val historyState by vm.historyState.collectAsStateWithLifecycle()
     val battery by vm.batteryForecast.collectAsStateWithLifecycle()
     val today by vm.currentDay.collectAsStateWithLifecycle()
+
+    // Start at the current week every time the screen is opened.
+    DisposableEffect(Unit) { onDispose { vm.resetWeek() } }
 
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
@@ -71,16 +77,23 @@ fun HomeScreen(vm: AppViewModel, nav: NavHostController) {
         item { HabitsSection(home, onToggle = { vm.toggleHabit(it) }) }
 
         item { SectionTitle(stringResource(R.string.recent_sessions)) }
-        if (home.sessions.isEmpty()) {
+        item {
+            SessionWeekNav(
+                week = week,
+                onNewer = { vm.showNewerWeek() },
+                onOlder = { vm.showOlderWeek() },
+            )
+        }
+        if (week.sessions.isEmpty()) {
             item {
                 Text(
-                    stringResource(R.string.no_sessions),
+                    stringResource(R.string.no_sessions_in_week),
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     fontSize = 14.sp,
                 )
             }
         } else {
-            items(home.sessions.take(30), key = { it.key }) { session ->
+            items(week.sessions, key = { it.key }) { session ->
                 SessionRow(
                     session,
                     onIgnore = { vm.ignoreSession(session.key) },

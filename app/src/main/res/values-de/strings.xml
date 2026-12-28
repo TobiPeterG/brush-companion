@@ -91,6 +91,10 @@
 
     <string name="recent_sessions">Letzte Sitzungen</string>
     <string name="no_sessions">Noch keine Sitzungen. Putze und die App zeichnet es auf.</string>
+    <string name="no_sessions_in_week">In dieser Woche keine Sitzungen.</string>
+    <string name="week_older">Vorherige Woche</string>
+    <string name="week_newer">Nächste Woche</string>
+    <string name="week_range">%1$s – %2$s</string>
     <string name="source_ha">HA</string>
     <string name="session_ignore">Sitzung ignorieren</string>
     <string name="session_ignored">ignoriert</string>

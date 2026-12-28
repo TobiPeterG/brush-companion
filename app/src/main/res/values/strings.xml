@@ -91,6 +91,10 @@
 
     <string name="recent_sessions">Recent sessions</string>
     <string name="no_sessions">No sessions yet. Brush and the app will record it.</string>
+    <string name="no_sessions_in_week">No sessions in this week.</string>
+    <string name="week_older">Previous week</string>
+    <string name="week_newer">Next week</string>
+    <string name="week_range">%1$s – %2$s</string>
     <string name="source_ha">HA</string>
     <string name="session_ignore">Ignore session</string>
     <string name="session_ignored">ignored</string>

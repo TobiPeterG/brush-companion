@@ -13,6 +13,9 @@ import io.github.tobipeterg.brushcompanion.data.BrushHead
 import io.github.tobipeterg.brushcompanion.data.HabitEntry
 import io.github.tobipeterg.brushcompanion.data.Habits
 import io.github.tobipeterg.brushcompanion.data.Session
+import io.github.tobipeterg.brushcompanion.data.SessionWeek
+import io.github.tobipeterg.brushcompanion.data.sessionWeek
+import io.github.tobipeterg.brushcompanion.data.weekStart
 import io.github.tobipeterg.brushcompanion.data.Analytics
 import io.github.tobipeterg.brushcompanion.data.BatteryForecast
 import io.github.tobipeterg.brushcompanion.data.computeBatteryForecast
@@ -148,6 +151,36 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     val analyticsPeriod: StateFlow<Int> = analyticsDays.asStateFlow()
+
+    /**
+     * How many weeks back the home screen's session list shows: 0 is the
+     * current week, 1 the previous one, and so on. Reset to the current week
+     * whenever the home screen leaves the composition, so the list always
+     * starts at "now".
+     */
+    private val weeksBack = MutableStateFlow(0)
+
+    /** The week shown in the home screen's session list (only that week's sessions). */
+    val weekView: StateFlow<SessionWeek> = combine(
+        store.sessions, today, goals, weeksBack,
+    ) { sessions, day, g, back ->
+        sessionWeek(sessions, day, back, dayStartHour = g.dayStartHour)
+    }.stateIn(
+        viewModelScope, SharingStarted.WhileSubscribed(5000),
+        SessionWeek(weekStart(today.value), weekStart(today.value).plusDays(6), emptyList(), false, false),
+    )
+
+    fun showNewerWeek() {
+        if (weeksBack.value > 0) weeksBack.value -= 1
+    }
+
+    fun showOlderWeek() {
+        if (weekView.value.hasOlder) weeksBack.value += 1
+    }
+
+    fun resetWeek() {
+        weeksBack.value = 0
+    }
 
     val homeData: StateFlow<HomeData> = combine(
         store.sessions, store.habits, store.heads, today, goals,

@@ -17,6 +17,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -31,6 +32,7 @@ import io.github.tobipeterg.brushcompanion.R
 import io.github.tobipeterg.brushcompanion.data.Analytics
 import io.github.tobipeterg.brushcompanion.ui.AppViewModel
 import io.github.tobipeterg.brushcompanion.ui.home.SessionRow
+import io.github.tobipeterg.brushcompanion.ui.home.SessionWeekNav
 import io.github.tobipeterg.brushcompanion.ui.home.intensityLabel
 import io.github.tobipeterg.brushcompanion.ui.home.modeLabel
 import io.github.tobipeterg.brushcompanion.ui.widgets.AppCard
@@ -47,7 +49,10 @@ private val PERIODS = listOf(7, 30, 90, 365)
 fun AnalyticsScreen(vm: AppViewModel) {
     val analytics by vm.analytics.collectAsStateWithLifecycle()
     val period by vm.analyticsPeriod.collectAsStateWithLifecycle()
-    val home by vm.homeData.collectAsStateWithLifecycle()
+    val week by vm.weekView.collectAsStateWithLifecycle()
+
+    // Start at the current week every time the tab is opened again.
+    DisposableEffect(Unit) { onDispose { vm.resetWeek() } }
 
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
@@ -82,10 +87,23 @@ fun AnalyticsScreen(vm: AppViewModel) {
         item {
             Text(stringResource(R.string.analytics_recent), style = MaterialTheme.typography.titleMedium)
         }
-        if (home.sessions.isEmpty()) {
-            item { Text(stringResource(R.string.no_sessions)) }
+        item {
+            SessionWeekNav(
+                week = week,
+                onNewer = { vm.showNewerWeek() },
+                onOlder = { vm.showOlderWeek() },
+            )
+        }
+        if (week.sessions.isEmpty()) {
+            item {
+                Text(
+                    stringResource(R.string.no_sessions_in_week),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    fontSize = 14.sp,
+                )
+            }
         } else {
-            items(home.sessions.take(200), key = { it.key }) { session ->
+            items(week.sessions, key = { it.key }) { session ->
                 SessionRow(
                     session,
                     onIgnore = { vm.ignoreSession(session.key) },

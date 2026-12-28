@@ -15,14 +15,21 @@ class QrDecoderTest {
     private class Frame(val luma: ByteArray, val width: Int, val height: Int)
 
     /** Renders [text] as a QR code and returns it as a luminance frame on a quiet white border. */
-    private fun qrFrame(text: String, size: Int = 480, quiet: Int = 40): Frame {
+    private fun qrFrame(
+        text: String,
+        size: Int = 480,
+        quiet: Int = 40,
+        inverted: Boolean = false,
+    ): Frame {
         val matrix = QRCodeWriter().encode(text, BarcodeFormat.QR_CODE, size, size)
         val w = size + 2 * quiet
         val h = size + 2 * quiet
-        val luma = ByteArray(w * h) { 0xFF.toByte() }
+        val background = if (inverted) 0x00.toByte() else 0xFF.toByte()
+        val foreground = if (inverted) 0xFF.toByte() else 0x00.toByte()
+        val luma = ByteArray(w * h) { background }
         for (y in 0 until size) {
             for (x in 0 until size) {
-                if (matrix.get(x, y)) luma[(y + quiet) * w + (x + quiet)] = 0
+                if (matrix.get(x, y)) luma[(y + quiet) * w + (x + quiet)] = foreground
             }
         }
         return Frame(luma, w, h)
@@ -60,6 +67,15 @@ class QrDecoderTest {
                 QrDecoder.decode(rotated.luma, rotated.width, rotated.height),
             )
         }
+    }
+
+    @Test
+    fun decodesAnInvertedCode() {
+        // Home Assistant draws the pairing QR in the theme colours: in dark
+        // mode that is light modules on a dark background. ZXing only reads
+        // those when ALSO_INVERTED is set.
+        val frame = qrFrame(link, inverted = true)
+        assertEquals(link, QrDecoder.decode(frame.luma, frame.width, frame.height))
     }
 
     @Test

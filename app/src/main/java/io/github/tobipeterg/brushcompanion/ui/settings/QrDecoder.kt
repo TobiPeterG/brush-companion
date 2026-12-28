@@ -20,6 +20,10 @@ object QrDecoder {
         DecodeHintType.POSSIBLE_FORMATS to listOf(BarcodeFormat.QR_CODE),
         DecodeHintType.TRY_HARDER to true,
         DecodeHintType.CHARACTER_SET to "UTF-8",
+        // Home Assistant renders the pairing QR in the theme's colours, so in
+        // dark mode it is light modules on a dark background. ZXing only
+        // reads such an inverted code when told to try the inverted image.
+        DecodeHintType.ALSO_INVERTED to true,
     )
 
     /** Decodes a QR code from a luminance frame, or returns null when none is visible. */

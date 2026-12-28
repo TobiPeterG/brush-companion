@@ -26,6 +26,7 @@ import io.github.tobipeterg.brushcompanion.data.logicalDate
 import io.github.tobipeterg.brushcompanion.ha.HaSync
 import io.github.tobipeterg.brushcompanion.ha.HomeAssistantApi
 import io.github.tobipeterg.brushcompanion.ha.PairLink
+import io.github.tobipeterg.brushcompanion.ha.runCatchingCancellable
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -373,19 +374,25 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
-    /** Ask the service to walk the handle's stored sessions and fetch missing ones. */
+    /**
+     * Ask the service to walk the handle's stored sessions and fetch missing
+     * ones. The count is reported when the backfill has actually finished: a
+     * BLE transfer of several sessions takes longer than any fixed delay, and
+     * an early count would show 0 while sessions are still arriving.
+     */
     fun loadHistory() {
-        val before = store.sessions.value.size
         val requester = BrushService.backfillRequester
         if (requester == null) {
             _historyState.value = HistoryState.ServiceNotRunning
             return
         }
+        val before = store.sessions.value.size
         _historyState.value = HistoryState.Loading
-        requester()
         viewModelScope.launch {
-            delay(4000)
-            _historyState.value = HistoryState.Loaded(store.sessions.value.size - before)
+            runCatchingCancellable { requester() }
+            _historyState.value = HistoryState.Loaded(
+                (store.sessions.value.size - before).coerceAtLeast(0),
+            )
         }
     }
 }

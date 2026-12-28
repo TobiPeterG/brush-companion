@@ -167,8 +167,27 @@ class HomeAssistantApiTest {
     }
 
     @Test
-    fun jwtCheckReturnsPlainOkNotEmptyTheGreeting() = runBlocking {
-        // GET /api/ answers {"message": "API running."}; that is a greeting,
+    fun jwtPushAcceptsTheChangedStatesArray() = runBlocking {
+        // HA answers a service call without ?return_response with a JSON
+        // array of changed states ([] when nothing changed), not an object.
+        responseBody = "[]"
+        val r = api(jwt).pushSessions(
+            listOf(Session("k", 1, 1_700_000_000_000L, 120, 120, "clean", "high"))
+        )
+        assertTrue(r.isSuccess)
+    }
+
+    @Test
+    fun jwtPushFailsOnNonJsonBody() = runBlocking {
+        responseBody = "<html>login page</html>"
+        val r = api(jwt).pushSessions(
+            listOf(Session("k", 1, 1_700_000_000_000L, 120, 120, "clean", "high"))
+        )
+        assertTrue(r.isFailure)
+    }
+
+    @Test
+    fun jwtCheckReturnsPlainOkNotEmptyTheGreeting() = runBlocking {        // GET /api/ answers {"message": "API running."}; that is a greeting,
         // not a brush name, so the check must not surface it as one.
         responseBody = """{"message":"API running."}"""
         val r = api(jwt).check()

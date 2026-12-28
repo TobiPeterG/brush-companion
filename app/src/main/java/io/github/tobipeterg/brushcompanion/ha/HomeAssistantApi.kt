@@ -42,6 +42,20 @@ class HomeAssistantApi(
         if (isJwt) builder.header("Authorization", "Bearer $token")
         else builder.header("X-Brush-Token", token)
 
+    /**
+     * Parses a response body. A service call without `?return_response`
+     * answers with a JSON array of changed states (`[]` when nothing
+     * changed), not an object; that array only means the call went through,
+     * so it yields null. Anything that is neither an object nor an array
+     * (blank, HTML from a proxy) still fails.
+     */
+    private fun parseObject(text: String): JSONObject? {
+        val trimmed = text.trim()
+        if (trimmed.isEmpty()) return null
+        if (trimmed.startsWith("[")) return null
+        return JSONObject(trimmed)
+    }
+
     private fun post(path: String, body: JSONObject, query: String = ""): JSONObject? {
         val req = auth(Request.Builder().url(path + query))
             .header("Content-Type", "application/json")
@@ -52,7 +66,7 @@ class HomeAssistantApi(
             if (!resp.isSuccessful) {
                 throw IllegalStateException("HA ${resp.code}: ${text.take(300)}")
             }
-            return if (text.isBlank()) null else JSONObject(text)
+            return parseObject(text)
         }
     }
 
@@ -63,7 +77,7 @@ class HomeAssistantApi(
             if (!resp.isSuccessful) {
                 throw IllegalStateException("HA ${resp.code}: ${text.take(300)}")
             }
-            return if (text.isBlank()) null else JSONObject(text)
+            return parseObject(text)
         }
     }
 

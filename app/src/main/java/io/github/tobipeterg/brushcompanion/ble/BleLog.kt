@@ -2,6 +2,7 @@ package io.github.tobipeterg.brushcompanion.ble
 
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.update
 
 /**
  * Raw trace of every characteristic value the app reads or receives as a
@@ -46,14 +47,17 @@ object BleLog {
         val hex = raw.joinToString(" ") { "%02X".format(java.util.Locale.ROOT, it) }
         val name = names[s] ?: "unknown"
         val now = System.currentTimeMillis()
-        val current = _entries.value
-        val idx = current.indexOfFirst { it.short == s }
-        _entries.value = if (idx >= 0) {
-            current.toMutableList().also {
-                it[idx] = it[idx].copy(hex = hex, count = it[idx].count + 1, lastAt = now)
+        // Like BrushBus: notifications and the debug screen's clear() can run
+        // concurrently, so the read-modify-write must be a CAS update.
+        _entries.update { current ->
+            val idx = current.indexOfFirst { it.short == s }
+            if (idx >= 0) {
+                current.toMutableList().also {
+                    it[idx] = it[idx].copy(hex = hex, count = it[idx].count + 1, lastAt = now)
+                }
+            } else {
+                current + Entry(s, name, hex, 1, now)
             }
-        } else {
-            current + Entry(s, name, hex, 1, now)
         }
         android.util.Log.d("BleRaw", "$name [$s] $hex")
     }

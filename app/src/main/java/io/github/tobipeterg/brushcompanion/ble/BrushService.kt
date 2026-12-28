@@ -17,6 +17,7 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 /**
  * One connection session to the paired toothbrush: connects, reads state,
@@ -42,9 +43,12 @@ class BrushService : Service(), BrushProtocol.Listener {
     companion object {
         private const val TAG = "BrushService"
 
-        /** Set while the service is alive; lets the UI ask for a history backfill. */
+        /**
+         * Set while the service is alive; lets the UI ask for a history
+         * backfill and await its end, so the reported count is final.
+         */
         @Volatile
-        var backfillRequester: (() -> Unit)? = null
+        var backfillRequester: (suspend () -> Unit)? = null
 
         /** How long the service stays connected without brushing before it stops. */
         const val IDLE_STOP_MS = 90_000L
@@ -68,7 +72,7 @@ class BrushService : Service(), BrushProtocol.Listener {
         client.listener = this
         client.isSessionKnown = { id -> app.store.isSessionKnown(id) }
         haSync = HaSync(app.prefs, app.store)
-        backfillRequester = { scope.launch { client.backfill() } }
+        backfillRequester = { withContext(Dispatchers.Default) { client.backfill() } }
         BrushNotifications.ensureChannels(this)
         startForegroundWithNotification()
     }

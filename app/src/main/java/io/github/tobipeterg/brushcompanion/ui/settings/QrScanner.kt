@@ -48,6 +48,7 @@ import androidx.compose.ui.window.DialogProperties
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import io.github.tobipeterg.brushcompanion.R
+import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.suspendCancellableCoroutine
 import java.util.concurrent.Executor
 import java.util.concurrent.Executors
@@ -164,7 +165,6 @@ private fun CameraPreview(
     val lifecycleOwner = LocalLifecycleOwner.current
     val mainExecutor = remember { ContextCompat.getMainExecutor(context) }
     val analysisExecutor = remember { Executors.newSingleThreadExecutor() }
-    val providerHolder = remember { arrayOfNulls<ProcessCameraProvider>(1) }
     val previewView = remember {
         PreviewView(context).apply {
             scaleType = PreviewView.ScaleType.FILL_CENTER
@@ -173,9 +173,13 @@ private fun CameraPreview(
     }
 
     LaunchedEffect(Unit) {
+        val provider = try {
+            context.awaitCameraProvider(mainExecutor)
+        } catch (e: Exception) {
+            onError(e.message ?: e.javaClass.simpleName)
+            return@LaunchedEffect
+        }
         try {
-            val provider = context.awaitCameraProvider(mainExecutor)
-            providerHolder[0] = provider
             val preview = Preview.Builder().build().apply {
                 surfaceProvider = previewView.surfaceProvider
             }
@@ -201,18 +205,19 @@ private fun CameraPreview(
             provider.bindToLifecycle(
                 lifecycleOwner, CameraSelector.DEFAULT_BACK_CAMERA, preview, analysis,
             )
+            // Stay bound while the dialog is visible. The effect is cancelled
+            // when it leaves the composition, and the finally below releases
+            // the camera right away instead of leaving it open after a scan.
+            awaitCancellation()
         } catch (e: Exception) {
             onError(e.message ?: e.javaClass.simpleName)
+        } finally {
+            provider.unbindAll()
         }
     }
 
-    // Release the camera and the decoder thread as soon as the dialog leaves
-    // the composition, so the camera is not held open after a scan.
     DisposableEffect(Unit) {
-        onDispose {
-            providerHolder[0]?.unbindAll()
-            analysisExecutor.shutdown()
-        }
+        onDispose { analysisExecutor.shutdown() }
     }
 
     AndroidView(factory = { previewView }, modifier = modifier)

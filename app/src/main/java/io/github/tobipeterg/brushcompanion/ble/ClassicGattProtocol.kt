@@ -40,7 +40,10 @@ class ClassicGattProtocol(
     private val records = StoredRecordFetcher(transport, timeouts)
 
     private var model: String? = null
-    private var fetching = false
+    // Set while a stored-record transfer runs. requestNewestSession() (service
+    // scope) and backfill() (UI-triggered) run on a thread pool, so the guard
+    // is an atomic compare-and-set, not a plain Boolean with check-then-set.
+    private val fetching = java.util.concurrent.atomic.AtomicBoolean(false)
     private var sensorStreamOn = false
     private var lastPressureFrameAt = 0L
     private var headOnLink: String? = null
@@ -102,8 +105,8 @@ class ClassicGattProtocol(
     }
 
     override suspend fun requestNewestSession() {
-        if (fetching || !BrushBus.state.value.connected) return
-        fetching = true
+        if (!BrushBus.state.value.connected) return
+        if (!fetching.compareAndSet(false, true)) return
         try {
             val latest = readLatestSessionId() ?: return
             if (isSessionKnown(latest)) return
@@ -112,17 +115,16 @@ class ClassicGattProtocol(
         } catch (e: Exception) {
             Log.w(TAG, "stored session fetch failed", e)
         } finally {
-            fetching = false
+            fetching.set(false)
         }
     }
 
     override suspend fun backfill(fromLatest: Int?) {
-        if (fetching) return
-        fetching = true
+        if (!fetching.compareAndSet(false, true)) return
         try {
             backfillLocked(fromLatest)
         } finally {
-            fetching = false
+            fetching.set(false)
         }
     }
 

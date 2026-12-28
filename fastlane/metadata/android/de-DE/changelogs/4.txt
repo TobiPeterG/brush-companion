@@ -1,0 +1,1 @@
+Scanner aufgeräumt: keine Dreh-Kopie mehr pro Bild (ZXing erkennt den Code in jeder Ausrichtung), und die Kamera wird beim Schließen des Scanners sofort freigegeben. Der "Mehr erfahren"-Knopf unter dem Tipp des Tages ist weg. Der Verbindungstest heißt jetzt "Verbindung mit <Name> funktioniert".

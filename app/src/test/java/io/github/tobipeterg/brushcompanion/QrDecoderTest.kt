@@ -12,8 +12,10 @@ class QrDecoderTest {
     private val link = "brush-companion://pair?v=1&url=https%3A%2F%2Fha.example.org" +
         "&name=Tobias%27%20Sonicare&token=abcDEF123_-xyz"
 
+    private class Frame(val luma: ByteArray, val width: Int, val height: Int)
+
     /** Renders [text] as a QR code and returns it as a luminance frame on a quiet white border. */
-    private fun qrFrame(text: String, size: Int = 480, quiet: Int = 40): QrDecoder.Frame {
+    private fun qrFrame(text: String, size: Int = 480, quiet: Int = 40): Frame {
         val matrix = QRCodeWriter().encode(text, BarcodeFormat.QR_CODE, size, size)
         val w = size + 2 * quiet
         val h = size + 2 * quiet
@@ -23,7 +25,20 @@ class QrDecoderTest {
                 if (matrix.get(x, y)) luma[(y + quiet) * w + (x + quiet)] = 0
             }
         }
-        return QrDecoder.Frame(luma, w, h)
+        return Frame(luma, w, h)
+    }
+
+    /** Rotates a luminance frame clockwise by 90/180/270 degrees. */
+    private fun rotate(frame: Frame, degrees: Int): Frame {
+        val w = frame.width
+        val h = frame.height
+        val out = ByteArray(w * h)
+        when (degrees) {
+            90 -> for (y in 0 until h) for (x in 0 until w) out[x * h + (h - 1 - y)] = frame.luma[y * w + x]
+            180 -> for (y in 0 until h) for (x in 0 until w) out[(h - 1 - y) * w + (w - 1 - x)] = frame.luma[y * w + x]
+            270 -> for (y in 0 until h) for (x in 0 until w) out[(w - 1 - x) * h + y] = frame.luma[y * w + x]
+        }
+        return if (degrees == 0 || degrees == 180) Frame(out, w, h) else Frame(out, h, w)
     }
 
     @Test
@@ -33,33 +48,24 @@ class QrDecoderTest {
     }
 
     @Test
-    fun decodesAfterRotation() {
+    fun decodesWithoutAnyRotationStep() {
+        // The camera frame arrives in sensor orientation; ZXing finds the code
+        // from the finder patterns, so a rotated frame needs no pixel rotation.
         val plain = qrFrame(link)
         for (degrees in listOf(90, 180, 270)) {
-            val rotated = QrDecoder.rotate(plain.luma, plain.width, plain.height, degrees)
-            assertEquals("rotation $degrees", link, QrDecoder.decode(rotated.luma, rotated.width, rotated.height))
+            val rotated = rotate(plain, degrees)
+            assertEquals(
+                "rotation $degrees",
+                link,
+                QrDecoder.decode(rotated.luma, rotated.width, rotated.height),
+            )
         }
     }
 
     @Test
-    fun rotationIsReversible() {
-        val w = 5
-        val h = 3
-        val original = ByteArray(w * h) { it.toByte() }
-        val r90 = QrDecoder.rotate(original, w, h, 90)
-        assertEquals(h, r90.width)
-        assertEquals(w, r90.height)
-        val back = QrDecoder.rotate(r90.luma, r90.width, r90.height, 270)
-        assertEquals(original.toList(), back.luma.toList())
-
-        val r180 = QrDecoder.rotate(original, w, h, 180)
-        assertEquals(original.toList(), QrDecoder.rotate(r180.luma, w, h, 180).luma.toList())
-    }
-
-    @Test
     fun returnsNullWhenThereIsNoCode() {
-        val blank = QrDecoder.Frame(ByteArray(100 * 100) { 0xFF.toByte() }, 100, 100)
-        assertNull(QrDecoder.decode(blank.luma, blank.width, blank.height))
+        val blank = ByteArray(100 * 100) { 0xFF.toByte() }
+        assertNull(QrDecoder.decode(blank, 100, 100))
     }
 
     @Test

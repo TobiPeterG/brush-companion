@@ -58,7 +58,7 @@ fun HomeScreen(vm: AppViewModel, nav: NavHostController) {
                 today,
             )
             if (tip != null) {
-                item { TipOfDayCard(tip = tip, onLearnMore = { nav.navigate(Routes.TIPS) }) }
+                item { TipOfDayCard(tip = tip) }
             }
         }
 

@@ -143,7 +143,7 @@ fun HaSettingsScreen(vm: AppViewModel, nav: NavHostController) {
                 Text(stringResource(R.string.loading), fontSize = 12.sp)
             }
             is LoadState.Checked -> Text(
-                stringResource(R.string.ha_state_checked, s.name ?: ""),
+                checkedText(s),
                 fontSize = 12.sp,
                 color = MaterialTheme.colorScheme.primary,
             )
@@ -168,6 +168,11 @@ fun HaSettingsScreen(vm: AppViewModel, nav: NavHostController) {
         }
     }
 }
+
+@Composable
+private fun checkedText(s: LoadState.Checked): String =
+    if (s.name.isNullOrBlank()) stringResource(R.string.ha_state_checked)
+    else stringResource(R.string.ha_state_checked_with, s.name)
 
 /** Two lines: what went to Home Assistant and what came back as new. */
 @Composable

@@ -271,7 +271,6 @@
     <string name="tips_tab_general">Mundgesundheit</string>
     <string name="tips_tab_device">Deine Bürste</string>
     <string name="tips_of_the_day">Tipp des Tages</string>
-    <string name="tips_learn_more">Mehr erfahren</string>
 
     <string name="device_family_diamondclean9000">DiamondClean 9000</string>
     <string name="device_family_kids">Sonicare für Kinder</string>
@@ -389,7 +388,8 @@
     <string name="debug_no_crash">Kein Absturz gespeichert.</string>
     <string name="debug_copy">Debug-Bericht kopieren</string>
     <string name="debug_copied">Debug-Bericht kopiert</string>
-    <string name="ha_state_checked">Verbindung funktioniert%1$s</string>
+    <string name="ha_state_checked">Verbindung funktioniert</string>
+    <string name="ha_state_checked_with">Verbindung mit %1$s funktioniert</string>
     <string name="error_not_configured">Home Assistant ist nicht eingerichtet</string>
     <string name="error_service_not_running">Momentan keine Verbindung zur Bürste</string>
     <string name="error_network">Verbindung fehlgeschlagen: %1$s</string>

@@ -271,7 +271,6 @@
     <string name="tips_tab_general">Oral health</string>
     <string name="tips_tab_device">Your brush</string>
     <string name="tips_of_the_day">Tip of the day</string>
-    <string name="tips_learn_more">Learn more</string>
 
     <string name="device_family_diamondclean9000">DiamondClean 9000</string>
     <string name="device_family_kids">Sonicare for Kids</string>
@@ -389,7 +388,8 @@
     <string name="debug_no_crash">No crash recorded.</string>
     <string name="debug_copy">Copy debug report</string>
     <string name="debug_copied">Debug report copied</string>
-    <string name="ha_state_checked">Connection works%1$s</string>
+    <string name="ha_state_checked">Connection works</string>
+    <string name="ha_state_checked_with">Connection to %1$s works</string>
     <string name="error_not_configured">Home Assistant is not configured</string>
     <string name="error_service_not_running">Not connected to the brush right now</string>
     <string name="error_network">Connection failed: %1$s</string>

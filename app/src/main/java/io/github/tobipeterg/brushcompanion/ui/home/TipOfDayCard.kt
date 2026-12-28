@@ -1,12 +1,9 @@
 package io.github.tobipeterg.brushcompanion.ui.home
 
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -18,7 +15,7 @@ import io.github.tobipeterg.brushcompanion.ui.widgets.AppCard
 import io.github.tobipeterg.brushcompanion.ui.widgets.SourceLink
 
 @Composable
-internal fun TipOfDayCard(tip: Tip, onLearnMore: () -> Unit) {
+internal fun TipOfDayCard(tip: Tip) {
     AppCard(containerColor = MaterialTheme.colorScheme.secondaryContainer) {
         Text(
             stringResource(R.string.tips_of_the_day),
@@ -40,10 +37,5 @@ internal fun TipOfDayCard(tip: Tip, onLearnMore: () -> Unit) {
             modifier = Modifier.padding(top = 2.dp),
         )
         SourceLink(tip.sourceUrl, tip.sourceHost, Modifier.padding(top = 4.dp))
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            TextButton(onClick = onLearnMore) {
-                Text(stringResource(R.string.tips_learn_more))
-            }
-        }
     }
 }

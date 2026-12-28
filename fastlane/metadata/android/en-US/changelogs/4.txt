@@ -1,0 +1,1 @@
+Scanner clean-up: no more per-frame rotation copy (ZXing finds the code in any orientation), and the camera is released as soon as the scanner closes. The "Learn more" button under the tip of the day is gone. The connection test now reads "Connection to <name> works".

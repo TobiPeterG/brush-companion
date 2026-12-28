@@ -8,6 +8,7 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.camera.core.CameraSelector
 import androidx.camera.core.ImageAnalysis
+import androidx.camera.core.ImageProxy
 import androidx.camera.core.Preview
 import androidx.camera.core.resolutionselector.AspectRatioStrategy
 import androidx.camera.core.resolutionselector.ResolutionSelector
@@ -48,6 +49,7 @@ import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import io.github.tobipeterg.brushcompanion.R
 import kotlinx.coroutines.suspendCancellableCoroutine
+import java.util.concurrent.Executor
 import java.util.concurrent.Executors
 import java.util.concurrent.atomic.AtomicBoolean
 import kotlin.coroutines.resume
@@ -162,7 +164,7 @@ private fun CameraPreview(
     val lifecycleOwner = LocalLifecycleOwner.current
     val mainExecutor = remember { ContextCompat.getMainExecutor(context) }
     val analysisExecutor = remember { Executors.newSingleThreadExecutor() }
-    val claimed = remember { AtomicBoolean(false) }
+    val providerHolder = remember { arrayOfNulls<ProcessCameraProvider>(1) }
     val previewView = remember {
         PreviewView(context).apply {
             scaleType = PreviewView.ScaleType.FILL_CENTER
@@ -170,13 +172,10 @@ private fun CameraPreview(
         }
     }
 
-    DisposableEffect(Unit) {
-        onDispose { analysisExecutor.shutdown() }
-    }
-
     LaunchedEffect(Unit) {
         try {
             val provider = context.awaitCameraProvider(mainExecutor)
+            providerHolder[0] = provider
             val preview = Preview.Builder().build().apply {
                 surfaceProvider = previewView.surfaceProvider
             }
@@ -197,18 +196,7 @@ private fun CameraPreview(
                         .build()
                 )
                 .build()
-            analysis.setAnalyzer(analysisExecutor) { proxy ->
-                try {
-                    if (!claimed.get()) {
-                        val text = proxy.decodeQr()
-                        if (text != null && claimed.compareAndSet(false, true)) {
-                            mainExecutor.execute { onResult(text) }
-                        }
-                    }
-                } finally {
-                    proxy.close()
-                }
-            }
+            analysis.setAnalyzer(analysisExecutor, QrAnalyzer(mainExecutor, onResult))
             provider.unbindAll()
             provider.bindToLifecycle(
                 lifecycleOwner, CameraSelector.DEFAULT_BACK_CAMERA, preview, analysis,
@@ -218,10 +206,39 @@ private fun CameraPreview(
         }
     }
 
+    // Release the camera and the decoder thread as soon as the dialog leaves
+    // the composition, so the camera is not held open after a scan.
+    DisposableEffect(Unit) {
+        onDispose {
+            providerHolder[0]?.unbindAll()
+            analysisExecutor.shutdown()
+        }
+    }
+
     AndroidView(factory = { previewView }, modifier = modifier)
 }
 
-private suspend fun Context.awaitCameraProvider(executor: java.util.concurrent.Executor): ProcessCameraProvider =
+/** Decodes QR codes from CameraX frames off the main thread; reports only the first hit. */
+private class QrAnalyzer(
+    private val mainExecutor: Executor,
+    private val onResult: (String) -> Unit,
+) : ImageAnalysis.Analyzer {
+    private val claimed = AtomicBoolean(false)
+
+    override fun analyze(proxy: ImageProxy) {
+        try {
+            if (claimed.get()) return
+            val text = proxy.decodeQr() ?: return
+            if (claimed.compareAndSet(false, true)) {
+                mainExecutor.execute { onResult(text) }
+            }
+        } finally {
+            proxy.close()
+        }
+    }
+}
+
+private suspend fun Context.awaitCameraProvider(executor: Executor): ProcessCameraProvider =
     suspendCancellableCoroutine { cont ->
         val future = ProcessCameraProvider.getInstance(this)
         future.addListener(

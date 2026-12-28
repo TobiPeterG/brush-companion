@@ -534,7 +534,7 @@ class ClassicGattProtocol(
     }
 
     /** Fetch a stored session record from the handle. */
-    suspend fun fetchStoredSession(sessionId: Int): Session? = records.fetchStoredSession(sessionId, model)
+    private suspend fun fetchStoredSession(sessionId: Int): Session? = records.fetchStoredSession(sessionId, model)
 
     // --------------------------------------------------------------- helpers
 

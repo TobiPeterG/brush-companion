@@ -378,7 +378,7 @@
     <!-- Akku -->
     <string name="stale_from_last_session">Gerade keine Zahnbürste verbunden. Angezeigt werden die Werte der letzten Sitzung.</string>
     <string name="battery_title">Akku</string>
-    <string name="battery_forecast">Bei derzeit %.1f %% pro Tag ist das Laden etwa am %s fällig.</string>
+    <string name="battery_forecast">Bei derzeit %2$.1f %% pro Tag ist das Laden etwa am %1$s fällig.</string>
     <string name="battery_forecast_none">Die Lade-Prognose braucht einige Tage Verlauf.</string>
     <string name="battery_charge_soon">Die Bürste bald laden.</string>
     <string name="ha_scan_qr">QR-Code scannen</string>

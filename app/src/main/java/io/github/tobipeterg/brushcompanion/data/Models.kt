@@ -58,19 +58,21 @@ data class Session(
     }
 
     companion object {
-        private fun JSONObject.optDoubleOrNull(key: String): Double? =
-            if (has(key) && !isNull(key)) optDouble(key) else null
+        fun fromJson(o: JSONObject): Session = fromJson(o, source = o.optString("source", "app"), startedAt = o.optLong("started_at"))
 
-        private fun JSONObject.optIntOrNull(key: String): Int? =
-            if (has(key) && !isNull(key)) optInt(key) else null
+        /** Parses the JSON the HA integration returns (started_at is an ISO timestamp). */
+        fun fromHaJson(o: JSONObject): Session? {
+            val key = o.optString("key").takeIf { it.isNotEmpty() } ?: return null
+            val started = runCatching { Instant.parse(o.optString("started_at", "")) }.getOrNull()
+                ?: return null
+            return fromJson(o, source = "ha", startedAt = started.toEpochMilli())
+        }
 
-        private fun JSONObject.optLongOrNull(key: String): Long? =
-            if (has(key) && !isNull(key)) optLong(key) else null
-
-        fun fromJson(o: JSONObject): Session = Session(
+        /** Shared field reader: both stored and HA JSON use the same field names. */
+        private fun fromJson(o: JSONObject, source: String, startedAt: Long): Session = Session(
             key = o.optString("key"),
             sessionId = o.optInt("session_id"),
-            startedAt = o.optLong("started_at"),
+            startedAt = startedAt,
             duration = o.optInt("duration"),
             routineLength = o.optInt("routine_length", 120),
             mode = o.optStringOrNull("mode"),
@@ -80,37 +82,12 @@ data class Session(
             brushHeadType = o.optStringOrNull("brushhead_type"),
             brushHeadUsage = o.optIntOrNull("brushhead_usage"),
             handledStamp = o.optLongOrNull("handle_stamp"),
-            source = o.optString("source", "app"),
+            source = source,
+            // HA returns ignored sessions too; without reading the flag a
+            // session ignored there would come back as active in the app.
             ignored = o.optBoolean("ignored", false),
         )
-
-        /** Parses the JSON the HA integration returns (started_at is an ISO timestamp). */
-        fun fromHaJson(o: JSONObject): Session? {
-            val key = o.optString("key").takeIf { it.isNotEmpty() } ?: return null
-            val startedRaw = o.optString("started_at", "")
-            val started = runCatching { Instant.parse(startedRaw).toEpochMilli() }.getOrNull()
-                ?: return null
-            return Session(
-                key = key,
-                sessionId = o.optInt("session_id"),
-                startedAt = started,
-                duration = o.optInt("duration"),
-                routineLength = o.optInt("routine_length", 120),
-                mode = o.optStringOrNull("mode"),
-                intensity = o.optStringOrNull("intensity"),
-                pressureSeconds = o.optDoubleOrNull("pressure_seconds"),
-                brushHeadSerial = o.optStringOrNull("brushhead_serial"),
-                brushHeadType = o.optStringOrNull("brushhead_type"),
-                brushHeadUsage = o.optIntOrNull("brushhead_usage"),
-                source = "ha",
-            )
-        }
     }
-}
-
-fun JSONObject.optStringOrNull(key: String): String? {
-    if (!has(key) || isNull(key)) return null
-    return optString(key).takeIf { it.isNotEmpty() && it != "null" }
 }
 
 /** A daily habit such as flossing, tracked alongside the brushing data. */
@@ -188,15 +165,14 @@ data class BrushHead(
             serial = o.optString("serial"),
             type = o.optStringOrNull("type"),
             kindFamily = o.optStringOrNull("kind_family"),
-            usageSeconds = if (o.has("usage_seconds") && !o.isNull("usage_seconds")) o.optInt("usage_seconds") else null,
-            limitSeconds = if (o.has("limit_seconds") && !o.isNull("limit_seconds")) o.optInt("limit_seconds") else null,
+            usageSeconds = o.optIntOrNull("usage_seconds"),
+            limitSeconds = o.optIntOrNull("limit_seconds"),
             firstSeen = o.optLong("first_seen", 0),
             lastSeen = o.optLong("last_seen", 0),
             sessions = o.optInt("sessions", 0),
         )
     }
 }
-
 
 /**
  * Wear of a brush head in percent, capped at 100. Single source for the

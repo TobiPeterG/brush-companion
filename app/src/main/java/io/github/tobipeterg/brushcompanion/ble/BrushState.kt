@@ -1,5 +1,8 @@
 package io.github.tobipeterg.brushcompanion.ble
 
+import io.github.tobipeterg.brushcompanion.data.optDoubleOrNull
+import io.github.tobipeterg.brushcompanion.data.optIntOrNull
+import io.github.tobipeterg.brushcompanion.data.optLongOrNull
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.update
@@ -181,15 +184,6 @@ data class BrushState(
 
 private fun JSONObject.optStr(key: String): String? =
     if (!has(key) || isNull(key)) null else optString(key)
-
-private fun JSONObject.optIntOrNull(key: String): Int? =
-    if (!has(key) || isNull(key)) null else optInt(key)
-
-private fun JSONObject.optLongOrNull(key: String): Long? =
-    if (!has(key) || isNull(key)) null else optLong(key)
-
-private fun JSONObject.optDoubleOrNull(key: String): Double? =
-    if (!has(key) || isNull(key)) null else optDouble(key)
 
 /**
  * JSON form of the last known device state. The live values (model, firmware,

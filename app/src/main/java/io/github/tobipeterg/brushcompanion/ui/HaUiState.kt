@@ -38,7 +38,7 @@ sealed interface HistoryState {
 }
 
 /** Why an action failed, independent of the localized text shown for it. */
-enum class FailureReason { NOT_CONFIGURED, SERVICE_NOT_RUNNING, NETWORK }
+enum class FailureReason { NOT_CONFIGURED, NETWORK }
 
 /** Maps a Home Assistant sync result onto the UI state. Pure, unit-testable. */
 fun <T : SyncOutcome> syncResultToState(result: Result<T>): LoadState = result.fold(

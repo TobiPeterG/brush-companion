@@ -43,10 +43,8 @@ data class HomeData(
     val stats: Stats,
     val todayDone: Set<String>,
     val heads: List<BrushHead> = emptyList(),
-    val enabledHabits: Set<String> = Habits.all.toSet(),
-    val dailyBrushGoal: Int = 2,
-    val minSessionSeconds: Int = 120,
-    val dayStartHour: Int = io.github.tobipeterg.brushcompanion.data.Prefs.DEFAULT_DAY_START_HOUR,
+    /** The user's goals and tracked habits (one source, shared with the goals screen). */
+    val goals: Goals = Goals(),
 )
 
 /** User-configurable goals and tracked habits. */
@@ -191,10 +189,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             stats = computeStats(sessions, day, dayStartHour = g.dayStartHour),
             todayDone = habits.filter { it.date == dateStr && it.done }.map { it.habit }.toSet(),
             heads = heads,
-            enabledHabits = g.enabledHabits,
-            dailyBrushGoal = g.dailyBrushGoal,
-            minSessionSeconds = g.minSessionSeconds,
-            dayStartHour = g.dayStartHour,
+            goals = g,
         )
     }.stateIn(
         viewModelScope, SharingStarted.WhileSubscribed(5000),

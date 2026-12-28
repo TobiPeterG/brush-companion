@@ -18,21 +18,22 @@ import io.github.tobipeterg.brushcompanion.ui.HomeData
 internal fun InsightsSection(home: HomeData, state: BrushState) {
     val s = home.stats
     val last = s.last
+    val goals = home.goals
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         SectionTitle(stringResource(R.string.insights_title))
 
-        val goalReached = s.todaySessions >= home.dailyBrushGoal
-        val remaining = (home.dailyBrushGoal - s.todaySessions).coerceAtLeast(0)
+        val goalReached = s.todaySessions >= goals.dailyBrushGoal
+        val remaining = (goals.dailyBrushGoal - s.todaySessions).coerceAtLeast(0)
         InsightCard(
             icon = if (goalReached) Icons.Filled.CheckCircle else Icons.Filled.Warning,
-            title = stringResource(R.string.insight_brush_goal_title, home.dailyBrushGoal),
+            title = stringResource(R.string.insight_brush_goal_title, goals.dailyBrushGoal),
             body = if (goalReached) stringResource(R.string.insight_brush_goal_done, s.todaySessions)
             else pluralStringResource(
                 R.plurals.insight_brush_goal_open, remaining, s.todaySessions, remaining,
             ),
         )
 
-        val twoMin = last != null && last.duration >= home.minSessionSeconds
+        val twoMin = last != null && last.duration >= goals.minSessionSeconds
         InsightCard(
             icon = if (twoMin) Icons.Filled.CheckCircle else Icons.Filled.Warning,
             title = stringResource(R.string.insight_two_minutes_title),

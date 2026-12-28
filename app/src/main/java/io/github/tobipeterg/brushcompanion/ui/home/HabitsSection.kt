@@ -17,9 +17,9 @@ import io.github.tobipeterg.brushcompanion.ui.HomeData
 internal fun HabitsSection(home: HomeData, onToggle: (String) -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         SectionTitle(stringResource(R.string.habits_title))
-        if (home.enabledHabits.isEmpty()) return@Column
+        if (home.goals.enabledHabits.isEmpty()) return@Column
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Habits.all.filter { it in home.enabledHabits }.forEach { id ->
+            Habits.all.filter { it in home.goals.enabledHabits }.forEach { id ->
                 HabitChip(
                     id,
                     label = habitLabel(id),

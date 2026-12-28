@@ -378,7 +378,7 @@
     <!-- Battery -->
     <string name="stale_from_last_session">Not connected right now. Showing the values from the last session.</string>
     <string name="battery_title">Battery</string>
-    <string name="battery_forecast">At the current drain (%.1f %% per day) the charge reminder fires around %s.</string>
+    <string name="battery_forecast">At the current drain (%2$.1f %% per day) the charge reminder fires around %1$s.</string>
     <string name="battery_forecast_none">Charge prediction needs a few days of history.</string>
     <string name="battery_charge_soon">Charge the brush soon.</string>
     <string name="ha_scan_qr">Scan QR code</string>

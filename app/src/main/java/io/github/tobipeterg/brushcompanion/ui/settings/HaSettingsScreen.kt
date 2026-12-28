@@ -190,6 +190,5 @@ private fun syncText(s: LoadState.Synced): String {
 @Composable
 private fun failureText(failed: LoadState.Failed): String = when (failed.reason) {
     FailureReason.NOT_CONFIGURED -> stringResource(R.string.error_not_configured)
-    FailureReason.SERVICE_NOT_RUNNING -> stringResource(R.string.error_service_not_running)
     FailureReason.NETWORK -> stringResource(R.string.error_network, failed.detail.orEmpty())
 }

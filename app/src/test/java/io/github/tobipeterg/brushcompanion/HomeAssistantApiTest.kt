@@ -165,4 +165,43 @@ class HomeAssistantApiTest {
         assertTrue(r.isSuccess)
         assertTrue(recorded.isEmpty())
     }
+
+    @Test
+    fun jwtCheckReturnsPlainOkNotEmptyTheGreeting() = runBlocking {
+        // GET /api/ answers {"message": "API running."}; that is a greeting,
+        // not a brush name, so the check must not surface it as one.
+        responseBody = """{"message":"API running."}"""
+        val r = api(jwt).check()
+        assertTrue(r.isSuccess)
+        assertEquals("ok", r.getOrNull())
+        assertEquals("GET", recorded[0].method)
+        assertEquals("http://ha.local:8123/api/", recorded[0].url)
+        assertEquals("Bearer $jwt", recorded[0].auth)
+    }
+
+    @Test
+    fun jwtCheckFailsOnUnauthorized() = runBlocking {
+        responseBody = """{"message":"Unauthorized"}"""
+        val unauth = OkHttpClient.Builder().addInterceptor(Interceptor { chain ->
+            Response.Builder()
+                .request(chain.request())
+                .protocol(Protocol.HTTP_1_1)
+                .code(401)
+                .message("Unauthorized")
+                .body("".toResponseBody("application/json".toMediaType()))
+                .build()
+        }).build()
+        val r = HomeAssistantApi("http://ha.local:8123", jwt, unauth).check()
+        assertTrue(r.isFailure)
+    }
+
+    @Test
+    fun pairingCheckReturnsTheBrushName() = runBlocking {
+        responseBody = """{"ok":true,"name":"Tobias' Sonicare"}"""
+        val r = api(pairingToken).check()
+        assertTrue(r.isSuccess)
+        assertEquals("Tobias' Sonicare", r.getOrNull())
+        assertEquals("http://ha.local:8123/api/brush_companion/check", recorded[0].url)
+        assertEquals(pairingToken, recorded[0].token)
+    }
 }

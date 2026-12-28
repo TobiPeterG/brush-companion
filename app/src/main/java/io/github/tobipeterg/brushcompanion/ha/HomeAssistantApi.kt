@@ -67,7 +67,11 @@ class HomeAssistantApi(
         }
     }
 
-    /** Checks that the URL is reachable and the token accepted. */
+    /**
+     * Checks that the URL is reachable and the token accepted. Returns the
+     * brush name for a pairing token, or "ok" when there is none: a JWT only
+     * proves the API answers; its greeting "API running." is not a name.
+     */
     suspend fun check(): Result<String> = withContext(Dispatchers.IO) {
         runCatchingCancellable {
             if (isJwt) {
@@ -78,8 +82,9 @@ class HomeAssistantApi(
                     .build()
                 client.newCall(req).execute().use { resp ->
                     if (!resp.isSuccessful) throw IllegalStateException("HTTP ${resp.code}")
-                    val text = resp.body?.string().orEmpty()
-                    JSONObject(text).optString("message", "ok")
+                    // A 2xx from /api/ is the confirmation; the body is just a greeting.
+                    resp.body?.string()
+                    "ok"
                 }
             } else {
                 val resp = get(apiUrl("check")) ?: throw IllegalStateException("empty response")

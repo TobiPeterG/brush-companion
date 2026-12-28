@@ -3,7 +3,6 @@ package io.github.tobipeterg.brushcompanion
 import android.app.Application
 import android.util.Log
 import io.github.tobipeterg.brushcompanion.ble.BrushBus
-import io.github.tobipeterg.brushcompanion.ble.BrushState
 import io.github.tobipeterg.brushcompanion.ble.brushStateFromSnapshot
 import io.github.tobipeterg.brushcompanion.ble.toSnapshotJson
 import io.github.tobipeterg.brushcompanion.data.Prefs

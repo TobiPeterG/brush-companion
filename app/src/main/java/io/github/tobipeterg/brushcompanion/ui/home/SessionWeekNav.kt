@@ -17,14 +17,13 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.sp
 import io.github.tobipeterg.brushcompanion.R
 import io.github.tobipeterg.brushcompanion.data.SessionWeek
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 
 /**
- * Week switcher above the home screen's session list: "‹ 28.12.2026 – 03.01.2027 ›".
+ * Week switcher above the analytics tab's "All sessions" list: "‹ 28.12.2026 – 03.01.2027 ›".
  * The arrows only move one week at a time; [SessionWeek.hasNewer] and
  * [SessionWeek.hasOlder] disable them at the ends of the available history.
  */

@@ -34,15 +34,5 @@ enum class BrushHeadType(val key: String) {
 
         /** Key of the head type with this wire code, or null for unknown codes. */
         fun keyForCode(code: Int): String? = BY_CODE[code]?.key
-
-        fun fromCode(code: Int): BrushHeadType? = BY_CODE[code]
     }
 }
-
-/** Parsed head type of a session, or null when unknown. */
-val Session.headType: BrushHeadType?
-    get() = BrushHeadType.fromKey(brushHeadType)
-
-/** Parsed head type of a tracked brush head, or null when unknown. */
-val BrushHead.headType: BrushHeadType?
-    get() = BrushHeadType.fromKey(type)

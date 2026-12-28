@@ -6,7 +6,7 @@ Android app and Home Assistant custom integration for Philips Sonicare toothbrus
 
 - `app/` Android app (Kotlin, Jetpack Compose, Material 3 with dynamic colors)
 - `fastlane/` store listing metadata for F-Droid/Play (descriptions, icon, changelogs per versionCode)
-- Home Assistant integration: separate repository https://github.com/TobiPeterG/brush-companion-ha (installation via HACS/Marketplace or manual, releases). The local project keeps a copy under `homeassistant/custom_components/brush_companion/`, which is not part of this Git repository.
+- Home Assistant integration: separate repository https://github.com/TobiPeterG/brush-companion-ha (installation via HACS/Marketplace or manual, releases). A checkout can keep a working copy under `homeassistant/custom_components/brush_companion/`, which is not part of this Git repository.
 - `.github/workflows/` CI (tests, lint, debug build) and release (signed APK, GitHub release)
 
 ## Releases
@@ -34,7 +34,7 @@ Screens: bottom navigation with Home, Analytics and Tips; settings (gear icon) h
 
 ## Home Assistant integration
 
-Install: copy `homeassistant/custom_components/brush_companion` to `<ha-config>/custom_components/`, restart HA, then Settings -> Devices & services -> Add integration -> Brush Companion. Works in a container install (plain `custom_components` folder, no HACS needed). Each brush is its own config entry (name only), so several brushes can live in one HA instance. The entry is created as soon as the name is submitted, before the pairing screen: its HTTP API is already live while the QR code is shown, and the dialog's Finish/OK button only closes it. The integration keeps the data of each entry in its own `.storage` file and shows a pairing link (and its QR code in the frontend) containing the HA URL and a per-entry token.
+Install from https://github.com/TobiPeterG/brush-companion-ha: copy `custom_components/brush_companion` to `<ha-config>/custom_components/`, restart HA, then Settings -> Devices & services -> Add integration -> Brush Companion. Works in a container install (plain `custom_components` folder, no HACS needed). Each brush is its own config entry (name only), so several brushes can live in one HA instance. The entry is created as soon as the name is submitted, before the pairing screen: its HTTP API is already live while the QR code is shown, and the dialog's Finish/OK button only closes it. The integration keeps the data of each entry in its own `.storage` file and shows a pairing link (and its QR code in the frontend) containing the HA URL and a per-entry token.
 
 The app has two ways to connect:
 - **Pairing QR code** (Settings -> Home Assistant -> Scan QR code, or the phone camera on the link): the token is sent as `X-Brush-Token` to the integration's own HTTP API at `/api/brush_companion/{sessions,habits,brushheads,check}`. No HA account or long-lived token needed; the token can only read and write that one entry's data. The in-app scanner is CameraX (preview plus ImageAnalysis) with ZXing core decoding the luminance plane of each frame, so it needs no Play Services and no extra scanner app. It asks for the camera permission on first use; the permission list in the settings shows the same state. A pairing link opened by another camera app (deep link) opens the Home Assistant settings page and prefills URL and token.

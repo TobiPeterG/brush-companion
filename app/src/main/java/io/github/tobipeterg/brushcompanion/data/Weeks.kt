@@ -5,7 +5,7 @@ import java.time.LocalDate
 import java.time.ZoneId
 import java.time.temporal.TemporalAdjusters
 
-/** One calendar week (Monday to Sunday) of sessions for the home screen. */
+/** One calendar week (Monday to Sunday) of sessions for the week-paged history list. */
 data class SessionWeek(
     val start: LocalDate,
     val end: LocalDate,

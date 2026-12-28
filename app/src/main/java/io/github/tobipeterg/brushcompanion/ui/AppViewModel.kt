@@ -151,14 +151,14 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     val analyticsPeriod: StateFlow<Int> = analyticsDays.asStateFlow()
 
     /**
-     * How many weeks back the home screen's session list shows: 0 is the
-     * current week, 1 the previous one, and so on. Reset to the current week
-     * whenever the home screen leaves the composition, so the list always
+     * How many weeks back the analytics tab's "All sessions" list shows: 0 is
+     * the current week, 1 the previous one, and so on. Reset to the current
+     * week whenever that screen leaves the composition, so the list always
      * starts at "now".
      */
     private val weeksBack = MutableStateFlow(0)
 
-    /** The week shown in the home screen's session list (only that week's sessions). */
+    /** The week shown in the analytics tab's "All sessions" list (only that week's sessions). */
     val weekView: StateFlow<SessionWeek> = combine(
         store.sessions, today, goals, weeksBack,
     ) { sessions, day, g, back ->

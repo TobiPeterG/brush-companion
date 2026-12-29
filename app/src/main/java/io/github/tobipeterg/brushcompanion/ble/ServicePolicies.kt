@@ -17,6 +17,14 @@ enum class IdleAction {
  */
 object ServicePolicies {
 
+    /**
+     * Whether the ongoing notification belongs in the shade: only while the
+     * link is up or a connection attempt is running. A disconnected state
+     * must not be posted (a plain notification without the foreground-service
+     * flag would outlive the service forever).
+     */
+    fun serviceNoticeActive(state: BrushState): Boolean = state.connected || state.connecting
+
     /** Decision after the short check tick (every 5 s). */
     fun idleTick(state: BrushState): IdleAction = when {
         state.connecting -> IdleAction.CONTINUE

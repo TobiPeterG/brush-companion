@@ -1,0 +1,1 @@
+Behoben: Die dauerhafte Benachrichtigung „Zahnbürste verbunden“ konnte mit „Verbinde …“ in der Leiste stehen bleiben, nachdem die Zahnbürste getrennt war, weil der Dienst sie beim Beenden noch einmal gepostet hat. Sie wird jetzt nur noch angezeigt, solange die Zahnbürste verbunden ist oder ein Verbindungsversuch läuft.

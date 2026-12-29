@@ -35,6 +35,9 @@ class BrushService : Service(), BrushProtocol.Listener {
     private var idleJob: Job? = null
     private var lastBrushing: Boolean = false
     private var brushingNotificationShown = false
+    /** Set in [onDestroy]: the link state must not post anything any more. */
+    @Volatile
+    private var destroyed = false
     private val serviceGate = ChangeGate(SERVICE_NOTIF_HEARTBEAT_MS)
     private val brushingGate = ChangeGate(SERVICE_NOTIF_HEARTBEAT_MS)
     private var lastBatteryKey: String = ""
@@ -128,6 +131,10 @@ class BrushService : Service(), BrushProtocol.Listener {
     }
 
     override fun onStateChanged(state: BrushState) {
+        // destroy() publishes the disconnected state; the service is gone by
+        // then and must not post its notification again (it would outlive the
+        // foreground notification the system already removed).
+        if (destroyed) return
         val nowBrushing = state.isBrushing
         if (lastBrushing && !nowBrushing) {
             scope.launch {
@@ -164,9 +171,11 @@ class BrushService : Service(), BrushProtocol.Listener {
         val nm = getSystemService(NotificationManager::class.java)
         val now = System.currentTimeMillis()
 
-        val serviceKey = "${state.connected}|${state.connecting}|${state.battery}|${state.brushHeadSessionsLeft}"
-        if (serviceGate.shouldEmit(serviceKey, now)) {
-            nm.notify(BrushNotifications.NOTIF_SERVICE, BrushNotifications.serviceNotification(this, state))
+        if (ServicePolicies.serviceNoticeActive(state)) {
+            val serviceKey = "${state.connected}|${state.connecting}|${state.battery}|${state.brushHeadSessionsLeft}"
+            if (serviceGate.shouldEmit(serviceKey, now)) {
+                nm.notify(BrushNotifications.NOTIF_SERVICE, BrushNotifications.serviceNotification(this, state))
+            }
         }
 
         if (state.isBrushing) {
@@ -201,7 +210,12 @@ class BrushService : Service(), BrushProtocol.Listener {
     }
 
     private fun startForegroundWithNotification() {
-        val notif = BrushNotifications.serviceNotification(this, BrushBus.state.value)
+        // The service is started to connect: a snapshot restored from the
+        // last run is disconnected, but the attempt is about to begin.
+        val state = BrushBus.state.value
+        val shown = if (state.connected || state.connecting) state
+        else state.copy(link = state.link.copy(connecting = true))
+        val notif = BrushNotifications.serviceNotification(this, shown)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
             startForeground(
                 BrushNotifications.NOTIF_SERVICE, notif,
@@ -213,10 +227,14 @@ class BrushService : Service(), BrushProtocol.Listener {
     }
 
     override fun onDestroy() {
+        destroyed = true
         backfillRequester = null
         connectionJob?.cancel()
         idleJob?.cancel()
-        getSystemService(NotificationManager::class.java).cancel(BrushNotifications.NOTIF_BRUSHING)
+        getSystemService(NotificationManager::class.java).apply {
+            cancel(BrushNotifications.NOTIF_BRUSHING)
+            cancel(BrushNotifications.NOTIF_SERVICE)
+        }
         client.destroy()
         scope.cancel()
         // Listen for the next advertisement again.

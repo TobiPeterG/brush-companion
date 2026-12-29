@@ -57,14 +57,16 @@ object BrushNotifications {
     /** Foreground notification of the service: connected state and key info. */
     fun serviceNotification(context: Context, state: BrushState): Notification {
         val text = buildString {
-            if (state.connected) {
-                append(context.getString(R.string.status_connected))
-                state.battery?.let { append(" · ").append(context.getString(R.string.notif_battery, it)) }
-                state.brushHeadSessionsLeft?.let {
-                    append(" · ").append(context.resources.getQuantityString(R.plurals.notif_head_left, it, it))
+            when {
+                state.connected -> {
+                    append(context.getString(R.string.status_connected))
+                    state.battery?.let { append(" · ").append(context.getString(R.string.notif_battery, it)) }
+                    state.brushHeadSessionsLeft?.let {
+                        append(" · ").append(context.resources.getQuantityString(R.plurals.notif_head_left, it, it))
+                    }
                 }
-            } else {
-                append(context.getString(R.string.status_connecting))
+                state.connecting -> append(context.getString(R.string.status_connecting))
+                else -> append(context.getString(R.string.status_disconnected))
             }
         }
         return Notification.Builder(context, CHANNEL_SERVICE)

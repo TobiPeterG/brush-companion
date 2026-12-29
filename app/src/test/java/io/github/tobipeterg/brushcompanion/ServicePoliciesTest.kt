@@ -44,6 +44,16 @@ class ServicePoliciesTest {
     }
 
     @Test
+    fun serviceNoticeOnlyWhileConnectedOrConnecting() {
+        // A plain notification (no FOREGROUND_SERVICE flag) posted for a
+        // disconnected state would never be cancelled and stay in the shade.
+        assertTrue(ServicePolicies.serviceNoticeActive(state(connected = true)))
+        assertTrue(ServicePolicies.serviceNoticeActive(state(connected = false, connecting = true)))
+        assertTrue(ServicePolicies.serviceNoticeActive(state(connected = true, connecting = true)))
+        assertFalse(ServicePolicies.serviceNoticeActive(state(connected = false)))
+    }
+
+    @Test
     fun changeGateEmitsOnChangeAndOnHeartbeat() {
         val gate = ChangeGate(heartbeatMs = 10_000)
         assertTrue(gate.shouldEmit("a", now = 1_000))

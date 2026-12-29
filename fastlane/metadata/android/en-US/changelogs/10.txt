@@ -1,0 +1,1 @@
+Fix: the ongoing "Toothbrush connected" notification could stay in the shade showing "Connecting …" after the brush had disconnected, because the service posted it once more while shutting down. It is now only shown while the brush is connected or a connection attempt is running.

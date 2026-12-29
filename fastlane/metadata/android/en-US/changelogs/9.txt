@@ -1,0 +1,1 @@
+Fix: after the system companion-device chooser ran (e.g. while pairing), the background wakeup scan stayed paused, so the app could no longer connect to the brush until it was restarted. The scan is now re-armed whenever the app comes back to the foreground.

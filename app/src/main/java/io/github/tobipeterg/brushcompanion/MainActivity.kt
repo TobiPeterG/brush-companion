@@ -17,6 +17,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.ViewModelProvider
 import io.github.tobipeterg.brushcompanion.ble.BleWakeup
+import io.github.tobipeterg.brushcompanion.ble.CompanionChooser
 import io.github.tobipeterg.brushcompanion.ha.PairLink
 import io.github.tobipeterg.brushcompanion.ui.AppViewModel
 import io.github.tobipeterg.brushcompanion.ui.nav.AppNavHost
@@ -29,6 +30,16 @@ class MainActivity : ComponentActivity() {
     private val notifPermission = registerForActivityResult(
         ActivityResultContracts.RequestPermission()
     ) { }
+
+    override fun onResume() {
+        super.onResume()
+        // The companion-device chooser is an activity: when it returns (and on
+        // every other return to the app) the wakeup scan has to be re-armed.
+        // This lives on the activity rather than on a screen because the
+        // screen that launched the chooser (PairingScreen) can leave
+        // composition as soon as the device is saved (see CompanionChooser).
+        CompanionChooser.resume(this)
+    }
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)

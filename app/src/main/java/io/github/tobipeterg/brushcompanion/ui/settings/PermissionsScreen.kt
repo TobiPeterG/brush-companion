@@ -52,12 +52,9 @@ fun PermissionsScreen(nav: NavHostController) {
     var tick by remember { mutableIntStateOf(0) }
     var companionError by remember { mutableStateOf(false) }
 
-    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
-        tick++
-        // The system chooser is an activity: when the user comes back (or the
-        // chooser result arrives late), the wakeup scan has to be re-armed.
-        CompanionChooser.resume(context)
-    }
+    // Re-evaluate the permission status when the user comes back from the
+    // system settings. (The wakeup scan itself is re-armed in MainActivity.)
+    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { tick++ }
 
     val permissionLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.RequestPermission()
@@ -65,7 +62,6 @@ fun PermissionsScreen(nav: NavHostController) {
     val companionLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.StartIntentSenderForResult()
     ) {
-        CompanionChooser.resume(context)
         tick++
     }
 

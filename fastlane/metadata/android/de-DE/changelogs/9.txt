@@ -1,0 +1,1 @@
+Behoben: Nach dem System-Dialog zur Begleitgerät-Verknüpfung (z. B. beim Koppeln) blieb der Hintergrund-Wakeup-Scan pausiert, sodass sich die App bis zum Neustart nicht mehr mit der Zahnbürste verbinden konnte. Der Scan wird jetzt bei jeder Rückkehr der App in den Vordergrund wieder aktiviert.

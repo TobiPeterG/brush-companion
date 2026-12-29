@@ -5,6 +5,7 @@ import android.content.Intent
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import io.github.tobipeterg.brushcompanion.BrushCompanionApp
+import io.github.tobipeterg.brushcompanion.ble.BleBond
 import io.github.tobipeterg.brushcompanion.ble.BleWakeup
 import io.github.tobipeterg.brushcompanion.ble.BrushBus
 import io.github.tobipeterg.brushcompanion.ble.BrushService
@@ -263,11 +264,15 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     fun unpair() {
+        val ctx = getApplication<Application>()
+        // Drop the system bond too: a pairing left behind in Bluetooth
+        // settings keeps a (possibly broken) key and blocks a fresh pairing
+        // on the next connect.
+        prefs.deviceAddress?.let { BleBond.requestRemove(ctx, it) }
         prefs.deviceAddress = null
         prefs.deviceName = null
         _deviceName.value = null
         _paired.value = false
-        val ctx = getApplication<Application>()
         val serviceIntent = Intent(ctx, BrushService::class.java)
         ctx.stopService(serviceIntent)
         BleWakeup.unregister(ctx)

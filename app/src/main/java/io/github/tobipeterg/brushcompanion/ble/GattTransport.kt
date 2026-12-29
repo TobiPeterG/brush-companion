@@ -108,29 +108,105 @@ class GattTransport(
 
     // --------------------------------------------------------------- connect
 
+    /**
+     * Connects to [address] and returns true when the GATT link is up and
+     * service discovery finished.
+     *
+     * A bonded device whose bond has lost its LE key cannot encrypt the
+     * link: the connection comes up (status 0) and discovery then never
+     * completes. That is the one failure that is retried, once, after
+     * dropping and re-creating the bond; a plain connect failure leaves an
+     * existing bond alone.
+     */
     @SuppressLint("MissingPermission")
     suspend fun connect(address: String): Boolean {
-        val adapter = adapter ?: return false
+        val first = connectOnce(address)
+        if (first == ConnectFailure.NONE) return true
+        val dev = adapter?.let { runCatching { it.getRemoteDevice(address) }.getOrNull() } ?: return false
+        val bondState = runCatching { dev.bondState }.getOrDefault(BluetoothDevice.BOND_NONE)
+        if (!shouldRecreateBond(first, bondState)) return false
+        Log.i(TAG, "discovery failed on a bonded device; recreating the bond and retrying once")
+        if (!recreateBond(dev)) return false
+        return connectOnce(address) == ConnectFailure.NONE
+    }
+
+    @SuppressLint("MissingPermission")
+    private suspend fun connectOnce(address: String): ConnectFailure {
+        val adapter = adapter ?: return ConnectFailure.CONNECT
         val dev = adapter.getRemoteDevice(address)
         @SuppressLint("MissingPermission")
         deviceName = runCatching { dev.name }.getOrNull()
         disconnect()
         connectDeferred = CompletableDeferred()
         servicesDeferred = CompletableDeferred()
+        var stage = ConnectFailure.CONNECT
         return try {
             val g = dev.connectGatt(appContext, false, callback, BluetoothDevice.TRANSPORT_LE)
-                ?: return false
+                ?: return ConnectFailure.CONNECT
             gatt = g
             val connected = withTimeout(timeouts.connectMs) { connectDeferred.await() }
-            if (!connected) return false
+            if (!connected) return ConnectFailure.CONNECT
             ensureBond(dev)
+            stage = ConnectFailure.DISCOVERY
             g.discoverServices()
             val servicesOk = withTimeout(timeouts.discoverMs) { servicesDeferred.await() }
-            servicesOk
+            if (servicesOk) ConnectFailure.NONE else ConnectFailure.DISCOVERY
+        } catch (e: TimeoutCancellationException) {
+            Log.w(TAG, "connect timed out at stage $stage", e)
+            disconnect()
+            stage
         } catch (e: Exception) {
             Log.w(TAG, "connect failed", e)
             disconnect()
+            ConnectFailure.CONNECT
+        }
+    }
+
+    /**
+     * Removes the system bond to [dev] and waits until it is gone. The bond
+     * has to be removed before the next connect attempt so [ensureBond] pairs
+     * again and gets a fresh LE key.
+     */
+    @SuppressLint("MissingPermission")
+    private suspend fun recreateBond(dev: BluetoothDevice): Boolean {
+        if (!BleBond.requestRemove(dev)) {
+            Log.w(TAG, "could not request bond removal")
+            return false
+        }
+        val removed = waitForBondState(dev, BluetoothDevice.BOND_NONE)
+        if (!removed) Log.w(TAG, "bond removal did not complete in time")
+        return removed
+    }
+
+    /** Waits for [dev] to reach [target]; true at once when it already has. */
+    @SuppressLint("MissingPermission")
+    private suspend fun waitForBondState(dev: BluetoothDevice, target: Int): Boolean {
+        if (runCatching { dev.bondState }.getOrNull() == target) return true
+        val done = CompletableDeferred<Boolean>()
+        val receiver = object : android.content.BroadcastReceiver() {
+            override fun onReceive(c: Context, intent: android.content.Intent) {
+                val changed = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                    intent.getParcelableExtra(BluetoothDevice.EXTRA_DEVICE, BluetoothDevice::class.java)
+                } else {
+                    @Suppress("DEPRECATION")
+                    intent.getParcelableExtra(BluetoothDevice.EXTRA_DEVICE) as? BluetoothDevice
+                }
+                if (changed?.address != dev.address) return
+                if (intent.getIntExtra(BluetoothDevice.EXTRA_BOND_STATE, -1) == target && !done.isCompleted) {
+                    done.complete(true)
+                }
+            }
+        }
+        appContext.registerReceiver(
+            receiver,
+            android.content.IntentFilter(BluetoothDevice.ACTION_BOND_STATE_CHANGED),
+        )
+        return try {
+            withTimeout(timeouts.bondMs) { done.await() }
+        } catch (e: TimeoutCancellationException) {
             false
+        } finally {
+            runCatching { appContext.unregisterReceiver(receiver) }
         }
     }
 

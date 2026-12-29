@@ -1,0 +1,1 @@
+The system "+" section now finds the toothbrush: when the companion-device chooser opens, the app pauses its background scan and drops the Bluetooth link (and bond) so the brush advertises for the chooser. After the chooser closes the app re-arms its scan and reconnects. Also fixes the app getting stuck on "Connected" without a live link after the chooser was paused.

@@ -10,6 +10,8 @@ import io.github.tobipeterg.brushcompanion.BrushCompanionApp
 class ScanReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         if (intent.action != ACTION_BRUSH_SEEN) return
+        // The system chooser is searching: leave the advertisement to it.
+        if (BleWakeup.suppressed) return
         val app = context.applicationContext as BrushCompanionApp
         if (!app.prefs.hasDevice) return
         if (BrushBus.state.value.connected || BrushBus.state.value.connecting) return

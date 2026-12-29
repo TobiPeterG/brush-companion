@@ -38,6 +38,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.navigation.NavHostController
 import io.github.tobipeterg.brushcompanion.R
+import io.github.tobipeterg.brushcompanion.ble.CompanionChooser
 import io.github.tobipeterg.brushcompanion.ble.CompanionPairing
 
 /**
@@ -51,14 +52,22 @@ fun PermissionsScreen(nav: NavHostController) {
     var tick by remember { mutableIntStateOf(0) }
     var companionError by remember { mutableStateOf(false) }
 
-    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { tick++ }
+    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
+        tick++
+        // The system chooser is an activity: when the user comes back (or the
+        // chooser result arrives late), the wakeup scan has to be re-armed.
+        CompanionChooser.resume(context)
+    }
 
     val permissionLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.RequestPermission()
     ) { tick++ }
     val companionLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.StartIntentSenderForResult()
-    ) { tick++ }
+    ) {
+        CompanionChooser.resume(context)
+        tick++
+    }
 
     val scan = remember(tick) { granted(context, Manifest.permission.BLUETOOTH_SCAN) }
     val connect = remember(tick) { granted(context, Manifest.permission.BLUETOOTH_CONNECT) }
@@ -116,7 +125,8 @@ fun PermissionsScreen(nav: NavHostController) {
                 actionLabel = stringResource(R.string.perm_companion_action),
                 onAction = {
                     companionError = false
-                    CompanionPairing.associate(
+                    // The system chooser has to see the brush advertise.
+                    CompanionChooser.associate(
                         context,
                         onChooser = { sender ->
                             companionLauncher.launch(IntentSenderRequest.Builder(sender).build())

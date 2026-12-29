@@ -78,6 +78,12 @@ class BrushService : Service(), BrushProtocol.Listener {
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        // The system chooser is searching: do not connect, the brush has to
+        // stay visible for the chooser (see CompanionChooser).
+        if (BleWakeup.suppressed) {
+            stopSelf()
+            return START_NOT_STICKY
+        }
         val address = app.prefs.deviceAddress
         if (address != null) {
             connectionJob?.cancel()

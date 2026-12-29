@@ -183,6 +183,11 @@ class ClassicGattProtocol(
     override fun destroy() {
         scope.cancel()
         runCatching { transport.disconnect() }
+        // Publish the disconnect: the service stops the client when the
+        // chooser needs the brush to advertise (CompanionChooser.pause).
+        // Without this the bus keeps connected=true and ScanReceiver refuses
+        // every later advertisement, so the app would never reconnect.
+        publish { it.asDisconnected() }
     }
 
     // -------------------------------------------------------------- notifications

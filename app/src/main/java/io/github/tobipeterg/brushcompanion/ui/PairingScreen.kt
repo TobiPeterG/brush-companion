@@ -35,9 +35,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
 import io.github.tobipeterg.brushcompanion.R
 import io.github.tobipeterg.brushcompanion.ble.BrushProtocolFactory
-import io.github.tobipeterg.brushcompanion.ble.CompanionPairing
+import io.github.tobipeterg.brushcompanion.ble.CompanionChooser
 import io.github.tobipeterg.brushcompanion.ui.widgets.AppCard
 import kotlinx.coroutines.launch
 
@@ -54,6 +56,10 @@ fun PairingScreen(vm: AppViewModel) {
     var hasPermissions by remember { mutableStateOf(hasBlePermissions(context)) }
     var searching by remember { mutableStateOf(false) }
     var message by remember { mutableStateOf<String?>(null) }
+
+    // The system chooser is an activity: re-arm the wakeup scan when the user
+    // comes back from it (see CompanionChooser).
+    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { CompanionChooser.resume(context) }
 
     val launcher = rememberLauncherForActivityResult(
         ActivityResultContracts.RequestMultiplePermissions()
@@ -169,8 +175,9 @@ private suspend fun pairBrush(
         val realName = device.name ?: name
         client.disconnect()
         vm.savePairedDevice(device.address, realName)
-        // Grant the background-start exemption for the wakeup scan.
-        CompanionPairing.associate(
+        // Grant the background-start exemption for the wakeup scan. The
+        // system chooser has to see the brush advertise (see CompanionChooser).
+        CompanionChooser.associate(
             context,
             onChooser = { launcher -> runCatching { launcher.sendIntent(context, 0, null, null, null) } },
             onResult = { },

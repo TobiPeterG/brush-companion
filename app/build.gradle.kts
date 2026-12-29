@@ -21,8 +21,8 @@ android {
         targetSdk = 36
         // Literal values on purpose: F-Droid's update check reads them as text
         // from this file and cannot evaluate expressions.
-        versionCode = 7
-        versionName = "0.5.2"
+        versionCode = 8
+        versionName = "0.5.3"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }

@@ -10,11 +10,11 @@ data class Stats(
     val todaySessions: Int = 0,
     val todaySeconds: Int = 0,
     val last7: List<DaySummary> = emptyList(),
-    val last7Sessions: Int = 0,
-    val avgDuration7: Int = 0,
     val streak: Int = 0,
     val last: Session? = null,
     val last7Seconds: Int = 0,
+    /** Average session length over the days in the current streak. */
+    val avgStreakDuration: Int = 0,
     val totalSeconds: Int = 0,
 )
 
@@ -27,21 +27,27 @@ fun computeStats(
     // Sessions the user ignored stay in the list but never count anywhere.
     val active = sessions.filterNot { it.ignored }
     if (active.isEmpty()) {
-        val days = (6 downTo 0).map { DaySummary(today.minusDays(it.toLong()), 0, 0) }
+        val days = (7 downTo 1).map { DaySummary(today.minusDays(it.toLong()), 0, 0) }
         return Stats(last7 = days)
     }
     val byDay = active.groupBy { logicalDate(it.startedAt, zone, dayStartHour) }
-    val last7 = (6 downTo 0).map { offset ->
+    // The seven-day chart covers the last seven COMPLETED days: the current
+    // day is still running and would show a gap in the chart until it is
+    // over.
+    val last7 = (7 downTo 1).map { offset ->
         val d = today.minusDays(offset.toLong())
         val list = byDay[d].orEmpty()
         DaySummary(d, list.size, list.sumOf { it.duration })
     }
-    val weekDates = (0..6).map { today.minusDays(it.toLong()) }.toSet()
-    val weekSessions = byDay.filterKeys { it in weekDates }.values.flatten()
+    // The streak is the run of days with at least one session, ending today
+    // when a session already happened today, otherwise ending yesterday.
     var streak = 0
     var cursor = if (byDay[today].isNullOrEmpty()) today.minusDays(1) else today
-    while (!byDay[cursor].isNullOrEmpty()) {
+    var streakSeconds = 0
+    while (true) {
+        val list = byDay[cursor] ?: break
         streak++
+        streakSeconds += list.sumOf { it.duration }
         cursor = cursor.minusDays(1)
     }
     return Stats(
@@ -49,9 +55,8 @@ fun computeStats(
         todaySessions = byDay[today]?.size ?: 0,
         todaySeconds = byDay[today]?.sumOf { it.duration } ?: 0,
         last7 = last7,
-        last7Sessions = weekSessions.size,
-        last7Seconds = weekSessions.sumOf { it.duration },
-        avgDuration7 = if (weekSessions.isEmpty()) 0 else weekSessions.sumOf { it.duration } / weekSessions.size,
+        last7Seconds = last7.sumOf { it.seconds },
+        avgStreakDuration = if (streak == 0) 0 else streakSeconds / streak,
         streak = streak,
         last = active.maxByOrNull { it.startedAt },
         totalSeconds = active.sumOf { it.duration },

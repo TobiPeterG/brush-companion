@@ -5,7 +5,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.layout.Row
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import io.github.tobipeterg.brushcompanion.R
 import io.github.tobipeterg.brushcompanion.ui.HomeData
@@ -21,9 +20,9 @@ internal fun StatsRow(home: HomeData) {
             modifier = Modifier.weight(1f),
         )
         StatCard(
-            title = pluralStringResource(R.plurals.streak_days, s.streak, s.streak),
-            value = pluralStringResource(R.plurals.sessions_last7, s.last7Sessions, s.last7Sessions),
-            sub = durationText(s.avgDuration7),
+            title = stringResource(R.string.streak_title),
+            value = stringResource(R.string.sessions_count, s.streak),
+            sub = stringResource(R.string.avg_duration_value, durationText(s.avgStreakDuration)),
             modifier = Modifier.weight(1f),
         )
         StatCard(

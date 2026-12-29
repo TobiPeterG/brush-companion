@@ -25,11 +25,35 @@ class AnalyticsTest {
 
     @Test
     fun emptyInputGivesZeroAnalytics() {
-        val a = computeAnalytics(emptyList(), LocalDate.of(2026, 3, 10), 30, zone)
+        val today = LocalDate.of(2026, 3, 10)
+        val a = computeAnalytics(emptyList(), today, 30, zone)
         assertEquals(30, a.days.size)
         assertEquals(0, a.sessions)
         assertEquals(0, a.maxStreak)
         assertEquals(0f, a.avgSessionsPerDay, 0.0001f)
+        // The window covers the completed days: it ends yesterday.
+        assertEquals(today.minusDays(1), a.to)
+        assertEquals(today.minusDays(30), a.from)
+    }
+
+    @Test
+    fun todayIsLeftOutOfEveryAggregate() {
+        val today = LocalDate.of(2026, 3, 10)
+        val sessions = listOf(
+            session(today.minusDays(1), 7, 120),
+            session(today.minusDays(1), 22, 100),
+            session(today, 7, 60),
+        )
+        val a = computeAnalytics(sessions, today, 7, zone)
+        // Today's session is still running (or the day is not over): it must
+        // not count, so the half session does not drag the average down.
+        assertEquals(2, a.sessions)
+        assertEquals(220, a.totalSeconds)
+        assertEquals(110, a.avgDuration)
+        assertEquals(1, a.daysWithBrushing)
+        assertEquals(today.minusDays(1), a.days.last().date)
+        // The streak still counts today when a session already happened.
+        assertEquals(2, a.currentStreak)
     }
 
     @Test
@@ -66,16 +90,18 @@ class AnalyticsTest {
     fun weekdayBucketsUseTheNumberOfThatWeekdayInTheWindow() {
         val today = LocalDate.of(2026, 3, 10) // Tuesday
         val sessions = listOf(
-            session(today, 7, 120),              // Tuesday
+            session(today.minusDays(1), 7, 120), // Monday
             session(today.minusDays(7), 7, 120), // Tuesday
             session(today.minusDays(6), 7, 120), // Wednesday
         )
         val a = computeAnalytics(sessions, today, 14, zone)
+        val monday = a.avgSessionsPerWeekday[DayOfWeek.MONDAY.ordinal]
         val tuesday = a.avgSessionsPerWeekday[DayOfWeek.TUESDAY.ordinal]
         val wednesday = a.avgSessionsPerWeekday[DayOfWeek.WEDNESDAY.ordinal]
-        // The observed range starts at the first session (today-7), so it has
-        // 8 days: Tue 2/2 = 1, Wed 1/1 = 1. Weeks before the first session do
-        // not count: there was no data to average over.
+        // The observed range starts at the first session (today-7) and ends
+        // yesterday (today-1): 7 days, each weekday once. Weeks before the
+        // first session do not count: there was no data to average over.
+        assertEquals(1.0f, monday, 0.001f)
         assertEquals(1.0f, tuesday, 0.001f)
         assertEquals(1.0f, wednesday, 0.001f)
     }
@@ -89,8 +115,9 @@ class AnalyticsTest {
             session(today, 22, 120),
         )
         val a = computeAnalytics(sessions, today, 7, zone)
-        // Tuesday 2026-03-10 is the only day with sessions.
-        assertEquals(3f, a.avgSessionsPerWeekday[DayOfWeek.TUESDAY.ordinal], 0.001f)
+        // Only today has sessions and today is not part of the aggregates.
+        assertEquals(0, a.sessions)
+        assertEquals(0f, a.avgSessionsPerWeekday[DayOfWeek.TUESDAY.ordinal], 0.001f)
         assertEquals(0f, a.avgSessionsPerWeekday[DayOfWeek.MONDAY.ordinal], 0.001f)
     }
 
@@ -110,12 +137,13 @@ class AnalyticsTest {
         )
         val a = computeAnalytics(sessions, today, 90, zone)
         assertEquals(first, a.observedFrom)
-        assertEquals(2, a.observedDays)
-        assertEquals(3, a.sessions)
-        assertEquals(3f / 2f, a.avgSessionsPerDay, 0.0001f)
-        // Monday and Tuesday each appear once in the two observed days.
+        // The observed range ends yesterday (today-1 = first): 1 completed day.
+        assertEquals(1, a.observedDays)
+        assertEquals(2, a.sessions)
+        assertEquals(2f, a.avgSessionsPerDay, 0.0001f)
+        // Monday (today-1) is the only day in the range, with two sessions.
         assertEquals(2f, a.avgSessionsPerWeekday[DayOfWeek.MONDAY.ordinal], 0.001f)
-        assertEquals(1f, a.avgSessionsPerWeekday[DayOfWeek.TUESDAY.ordinal], 0.001f)
+        assertEquals(0f, a.avgSessionsPerWeekday[DayOfWeek.TUESDAY.ordinal], 0.001f)
         assertEquals(0f, a.avgSessionsPerWeekday[DayOfWeek.WEDNESDAY.ordinal], 0.001f)
     }
 
@@ -130,13 +158,13 @@ class AnalyticsTest {
         )
         val a = computeAnalytics(sessions, today, 365, zone)
         assertEquals(first, a.observedFrom)
-        assertEquals(10, a.observedDays)
-        assertEquals(3f / 10f, a.avgSessionsPerDay, 0.0001f)
-        // Tuesday appears twice in the 10 observed days and has one session:
-        // 1/2, not 1/52 as the 365-day window would have produced.
-        assertEquals(0.5f, a.avgSessionsPerWeekday[DayOfWeek.TUESDAY.ordinal], 0.001f)
-        // Sunday (Mar 1 and Mar 8) has two sessions on the first Sunday.
+        // first (today-9) through yesterday (today-1): 9 days.
+        assertEquals(9, a.observedDays)
+        assertEquals(2f / 9f, a.avgSessionsPerDay, 0.0001f)
+        // first is a Sunday, so Sunday has 2 sessions in the 9 observed days:
+        // 2/2 = 1, not 2/52 as the 365-day window would have produced.
         assertEquals(1.0f, a.avgSessionsPerWeekday[DayOfWeek.SUNDAY.ordinal], 0.001f)
+        assertEquals(0f, a.avgSessionsPerWeekday[DayOfWeek.TUESDAY.ordinal], 0.001f)
     }
 
     @Test
@@ -144,15 +172,15 @@ class AnalyticsTest {
         val today = LocalDate.of(2026, 3, 10)
         val sessions = listOf(session(today.minusDays(400), 7, 120))
         val a = computeAnalytics(sessions, today, 7, zone)
-        assertEquals(today.minusDays(6), a.observedFrom)
+        assertEquals(today.minusDays(7), a.observedFrom)
         assertEquals(7, a.observedDays)
     }
 
     @Test
     fun ignoredSessionsAreLeftOutOfAnalytics() {
         val today = LocalDate.of(2026, 3, 10)
-        val kept = session(today, 7, 120, "clean", "high")
-        val ignored = session(today.minusDays(1), 22, 90, "white_plus", "low").copy(ignored = true)
+        val kept = session(today.minusDays(1), 7, 120, "clean", "high")
+        val ignored = session(today.minusDays(2), 22, 90, "white_plus", "low").copy(ignored = true)
         val a = computeAnalytics(listOf(kept, ignored), today, 7, zone)
         assertEquals(1, a.sessions)
         assertEquals(120, a.totalSeconds)
@@ -160,17 +188,17 @@ class AnalyticsTest {
         assertEquals(1, a.maxStreak)
         assertEquals(listOf("clean" to 1), a.modeCounts)
         assertEquals(listOf("high" to 1), a.intensityCounts)
-        // Ignored session on the day before does not start the observed range.
-        assertEquals(today, a.observedFrom)
-        // Monday (the ignored session's day) has no sessions left.
-        assertEquals(0f, a.avgSessionsPerWeekday[DayOfWeek.MONDAY.ordinal], 0.001f)
+        // The ignored session's day does not start the observed range.
+        assertEquals(today.minusDays(1), a.observedFrom)
+        // Sunday (the ignored session's day) has no sessions left.
+        assertEquals(0f, a.avgSessionsPerWeekday[DayOfWeek.SUNDAY.ordinal], 0.001f)
     }
 
     @Test
     fun noSessionsFallsBackToTheWholePeriod() {
         val today = LocalDate.of(2026, 3, 10)
         val a = computeAnalytics(emptyList(), today, 30, zone)
-        assertEquals(today.minusDays(29), a.observedFrom)
+        assertEquals(today.minusDays(30), a.observedFrom)
         assertEquals(30, a.observedDays)
         assertEquals(0f, a.avgSessionsPerDay, 0.0001f)
     }

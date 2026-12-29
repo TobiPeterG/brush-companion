@@ -26,6 +26,8 @@ class StatsTest {
         assertEquals(7, s.last7.size)
         assertEquals(0, s.totalSessions)
         assertEquals(0, s.totalSeconds)
+        // The seven days end yesterday: today is still running.
+        assertEquals(today.minusDays(1), s.last7.last().date)
     }
 
     @Test
@@ -43,8 +45,27 @@ class StatsTest {
         assertEquals(210, s.todaySeconds)
         assertEquals(3, s.streak)
         assertEquals(510, s.totalSeconds)
-        assertEquals(5, s.last7Sessions)
-        assertEquals(102, s.avgDuration7)
+        // The last-seven window and its total cover the completed days only:
+        // today's two sessions are not in it.
+        assertEquals(300, s.last7Seconds)
+        // Streak days today (210 s), yesterday (120 s) and the day before (60 s):
+        // 390 s over 3 days.
+        assertEquals(130, s.avgStreakDuration)
+        assertEquals(today.minusDays(1), s.last7.last().date)
+    }
+
+    @Test
+    fun last7WindowExcludesTodayButKeepsTheOtherSixDaysPlusYesterday() {
+        // Seven completed days: yesterday back to yesterday - 6.
+        val sessions = (0..7).map { session(today.minusDays(it.toLong()), 8, 120, id = 100 + it) }
+        val s = computeStats(sessions, today, zone)
+        assertEquals(7, s.last7.count { it.sessions > 0 })
+        assertEquals(today.minusDays(7), s.last7.first().date)
+        assertEquals(today.minusDays(1), s.last7.last().date)
+        // Today still counts in the totals and in the streak.
+        assertEquals(8, s.totalSessions)
+        assertEquals(1, s.todaySessions)
+        assertEquals(8, s.streak)
     }
 
     @Test
@@ -66,7 +87,7 @@ class StatsTest {
         )
         val s = computeStats(listOf(lateNight), LocalDate.of(2026, 3, 29), zone, dayStartHour = 4)
         assertEquals(1, s.todaySessions)
-        assertEquals(LocalDate.of(2026, 3, 29), s.last7.last().date)
+        assertEquals(LocalDate.of(2026, 3, 28), s.last7.last().date)
     }
 
     @Test
@@ -90,7 +111,7 @@ class StatsTest {
         )
         val s = computeStats(listOf(late), today, zone)
         assertEquals(1, s.todaySessions)
-        assertEquals(today, s.last7.last().date)
+        assertEquals(today.minusDays(1), s.last7.last().date)
     }
 
     @Test

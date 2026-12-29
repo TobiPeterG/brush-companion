@@ -1,0 +1,1 @@
+Statistics and home page now count only completed days: the running day is left out of all averages, totals and charts (the last-7-days chart ends yesterday). The home streak card now shows the streak, with the average session length of the streak days.

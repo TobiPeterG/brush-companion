@@ -61,7 +61,7 @@
 
     <string name="today">Today</string>
     
-    <string name="last7">Last 7 days</string>
+    <string name="last7">Last 7 completed days</string>
     <string name="total_sessions">All sessions</string>
 
     <string name="insights_title">Insights</string>
@@ -184,11 +184,6 @@
     
     <string name="rawlog_entry">%1$s · %2$s ×%3$d</string>
 
-    <plurals name="sessions_last7">
-        <item quantity="one">%d session</item>
-        <item quantity="other">%d sessions</item>
-    </plurals>
-
     <plurals name="brushhead_sessions_left">
         <item quantity="one">≈ %d session left</item>
         <item quantity="other">≈ %d sessions left</item>
@@ -197,12 +192,9 @@
         <item quantity="one">%d head tracked</item>
         <item quantity="other">%d heads tracked</item>
     </plurals>
-    <string name="last7_total">Total this week: %s</string>
-
-    <plurals name="streak_days">
-        <item quantity="one">%d day in a row</item>
-        <item quantity="other">%d days in a row</item>
-    </plurals>
+    <string name="last7_total">Total in these 7 days: %s</string>
+    <string name="streak_title">Streak</string>
+    <string name="avg_duration_value">Ø %s</string>
     <plurals name="insight_streak_body">
         <item quantity="one">You have brushed %d day in a row. Routine matters more than intensity.</item>
         <item quantity="other">You have brushed %d days in a row. Routine matters more than intensity.</item>
@@ -355,6 +347,7 @@
     <string name="analytics_shortest">Shortest session</string>
     <string name="analytics_daily_title">Sessions per day</string>
     <string name="analytics_weekly_title">Sessions per week</string>
+    <string name="analytics_completed_note">Completed days only</string>
     <plurals name="analytics_weekday_basis">
         <item quantity="one">Average over %d observed day</item>
         <item quantity="other">Average over %d observed days</item>

@@ -234,6 +234,11 @@ private fun DailyChart(a: Analytics) {
             stringResource(if (short) R.string.analytics_daily_title else R.string.analytics_weekly_title),
             style = MaterialTheme.typography.titleSmall,
         )
+        Text(
+            stringResource(R.string.analytics_completed_note),
+            fontSize = 11.sp,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
         val buckets: List<Pair<String?, Int>> = if (short) {
             a.days.map { d -> d.date.dayOfWeek.getDisplayName(TextStyle.NARROW, Locale.getDefault()) to d.sessions }
         } else {

@@ -36,8 +36,12 @@ data class Analytics(
 )
 
 /**
- * Compute analytics for the [days]-day window ending at [today]. Pure, so it
- * can be tested with fixed dates.
+ * Compute analytics for the [days]-day window of completed days ending at
+ * [today] - 1. The current day is left out everywhere: it is still running,
+ * so counting it would drag every average down (a morning session with the
+ * rest of the day still ahead). The current streak still includes [today]
+ * when a session already happened today, otherwise it counts back from
+ * yesterday. Pure, so it can be tested with fixed dates.
  */
 fun computeAnalytics(
     sessions: List<Session>,
@@ -46,13 +50,15 @@ fun computeAnalytics(
     zone: ZoneId = ZoneId.systemDefault(),
     dayStartHour: Int = 0,
 ): Analytics {
-    val from = today.minusDays((days - 1).toLong())
+    // The last completed day: the window and every aggregate end here.
+    val end = today.minusDays(1)
+    val from = end.minusDays((days - 1).toLong())
     val dayList = (0 until days).map { from.plusDays(it.toLong()) }
     // Sessions the user ignored are left out of every aggregate.
-    val byDay = sessions
+    val allByDay = sessions
         .filterNot { it.ignored }
-        .filter { logicalDate(it.startedAt, zone, dayStartHour) in from..today }
         .groupBy { logicalDate(it.startedAt, zone, dayStartHour) }
+    val byDay = allByDay.filterKeys { it in from..end }
 
     // Averages must not include the empty time before the first session: a
     // 365-day window with three weeks of data would divide by 52 weeks. The
@@ -60,7 +66,7 @@ fun computeAnalytics(
     // day with a session inside the window.
     val firstSession = byDay.keys.minOrNull()
     val observedFrom = if (firstSession != null && firstSession > from) firstSession else from
-    val observedDays = (ChronoUnit.DAYS.between(observedFrom, today).toInt() + 1).coerceAtLeast(1)
+    val observedDays = (ChronoUnit.DAYS.between(observedFrom, end).toInt() + 1).coerceAtLeast(1)
     val observedDayList = dayList.filter { it >= observedFrom }
 
     val daySummaries = dayList.map { d ->
@@ -72,7 +78,9 @@ fun computeAnalytics(
     val sessionsCount = inWindow.size
     val daysWithBrushing = daySummaries.count { it.sessions > 0 }
 
-    // Streaks within the period, and the current streak ending today.
+    // Streaks within the period, and the current streak. The current streak
+    // includes today when a session already happened today; otherwise it
+    // counts back from the last completed day.
     var maxStreak = 0
     var run = 0
     for (d in daySummaries) {
@@ -80,8 +88,8 @@ fun computeAnalytics(
         if (run > maxStreak) maxStreak = run
     }
     var current = 0
-    var cursor = if (byDay[today].isNullOrEmpty()) today.minusDays(1) else today
-    while (cursor >= from && !byDay[cursor].isNullOrEmpty()) {
+    var cursor = if (allByDay[today].isNullOrEmpty()) end else today
+    while (cursor >= from && !allByDay[cursor].isNullOrEmpty()) {
         current++
         cursor = cursor.minusDays(1)
     }
@@ -110,7 +118,7 @@ fun computeAnalytics(
 
     return Analytics(
         from = from,
-        to = today,
+        to = end,
         days = daySummaries,
         sessions = sessionsCount,
         totalSeconds = totalSeconds,

@@ -1,0 +1,1 @@
+Statistik und Startseite zählen jetzt nur abgeschlossene Tage: Der laufende Tag bleibt aus allen Durchschnitten, Summen und Diagrammen heraus (das 7-Tage-Diagramm endet gestern). Die Serien-Karte auf der Startseite zeigt jetzt die Serie mit der durchschnittlichen Sitzungsdauer der Serien-Tage.

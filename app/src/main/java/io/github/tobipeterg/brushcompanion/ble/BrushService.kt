@@ -144,6 +144,13 @@ class BrushService : Service(), BrushProtocol.Listener {
         }
         lastBrushing = nowBrushing
         updateNotification(state)
+        // The link is gone and no connect attempt is running: stop the
+        // service right away. Otherwise the foreground notification (and the
+        // foreground state) sit there until the idle loop wakes up.
+        if (ServicePolicies.linkLost(state, connectionActive = connectionJob?.isActive == true)) {
+            stopSelf()
+            return
+        }
         if (state.connected) {
             val battery = state.battery
             val charging = state.handleState == "charge"

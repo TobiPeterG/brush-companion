@@ -54,6 +54,18 @@ class ServicePoliciesTest {
     }
 
     @Test
+    fun serviceStopsAtOnceWhenTheLinkIsLost() {
+        // No connection attempt running: the service must stop right away
+        // instead of waiting for the idle loop.
+        assertTrue(ServicePolicies.linkLost(state(connected = false), connectionActive = false))
+        // A connect attempt is still running: keep waiting for its result.
+        assertFalse(ServicePolicies.linkLost(state(connected = false, connecting = true), connectionActive = true))
+        assertFalse(ServicePolicies.linkLost(state(connected = false), connectionActive = true))
+        // Link is up: nothing to stop for.
+        assertFalse(ServicePolicies.linkLost(state(connected = true), connectionActive = false))
+    }
+
+    @Test
     fun changeGateEmitsOnChangeAndOnHeartbeat() {
         val gate = ChangeGate(heartbeatMs = 10_000)
         assertTrue(gate.shouldEmit("a", now = 1_000))

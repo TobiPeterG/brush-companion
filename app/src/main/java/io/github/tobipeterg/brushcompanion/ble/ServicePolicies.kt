@@ -25,6 +25,15 @@ object ServicePolicies {
      */
     fun serviceNoticeActive(state: BrushState): Boolean = state.connected || state.connecting
 
+    /**
+     * True when the brush is disconnected and no connection attempt is in
+     * progress, so the service has nothing left to stay alive for. The
+     * foreground notification would otherwise outlive the connection until
+     * the idle loop happens to wake up.
+     */
+    fun linkLost(state: BrushState, connectionActive: Boolean): Boolean =
+        !connectionActive && !state.connected && !state.connecting
+
     /** Decision after the short check tick (every 5 s). */
     fun idleTick(state: BrushState): IdleAction = when {
         state.connecting -> IdleAction.CONTINUE

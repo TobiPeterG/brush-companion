@@ -1,0 +1,2 @@
+Home screen shows "—" for the handle state while the brush is not connected, instead of the last known state (Charging, Paused, Standby, ...).
+The connected notification now disappears right when the brush disconnects: the service stops at once instead of waiting for the idle loop (up to 90 s).

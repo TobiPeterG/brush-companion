@@ -16,6 +16,10 @@ import io.github.tobipeterg.brushcompanion.data.ModeCatalog
 
 @Composable
 internal fun handleStateLabel(state: BrushState): String {
+    // The handle state is live data from the link. Without a connection the
+    // last known value (charging, standby, paused, ...) is stale and must not
+    // be shown as if it were the current state of the brush.
+    if (!state.connected) return stringResource(R.string.value_unknown)
     if (state.isBrushing) return stringResource(R.string.handle_state_brushing)
     return when (state.brushingState) {
         "pause" -> stringResource(R.string.handle_state_paused)

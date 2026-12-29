@@ -1,0 +1,2 @@
+Der Home-Bildschirm zeigt „—“ als Bürstenstatus, solange die Zahnbürste nicht verbunden ist, statt des zuletzt bekannten Zustands (Lädt, Pausiert, Standby, ...).
+Die Verbunden-Benachrichtigung verschwindet jetzt sofort beim Trennen: Der Dienst stoppt unmittelbar, statt auf die Idle-Schleife zu warten (bis zu 90 s).

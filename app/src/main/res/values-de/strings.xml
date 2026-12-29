@@ -27,7 +27,9 @@
     <string name="ha_connect">Verbinden</string>
     <string name="ha_ignore">Ignorieren</string>
     <string name="ha_url">Basis-URL (z. B. http://192.168.1.10:8123)</string>
-    <string name="ha_token">Long-lived Access Token</string>
+    <string name="ha_token">Kopplungstoken oder Langfristiger Zugriffstoken</string>
+    <string name="ha_token_show">Token anzeigen</string>
+    <string name="ha_token_hide">Token verbergen</string>
     <string name="ha_save">Speichern und verbinden</string>
 
     <string name="status_connected">Verbunden</string>
@@ -269,7 +271,7 @@
     <string name="ha_sync_now">Jetzt synchronisieren</string>
     <string name="ha_disconnect">Trennen</string>
     <string name="ha_setup_intro">Verbinde Brush Companion mit deinem Home Assistant, um Sitzungen, Gewohnheiten und Bürstenkopfdaten zu synchronisieren und vorhandene Daten zu importieren.</string>
-    <string name="ha_setup_instructions">1. Installiere die Brush-Companion-Integration von https://github.com/TobiPeterG/brush-companion-ha in deinem Home Assistant und starte es neu.\n2. Füge die Integration unter Einstellungen → Geräte &amp; Dienste → Integration hinzufügen → Brush Companion hinzu und gib der Bürste einen Namen. Home Assistant zeigt dann einen QR-Code.\n3. Scanne diesen QR-Code hier mit „QR-Code scannen“ oder füge den angezeigten Link ein.\nAlternativ: Gib die Basis-URL deiner Instanz (z. B. http://192.168.1.10:8123) und einen Langfristigen Zugriffstoken aus deinem Profil → Sicherheit → Langfristige Zugriffstoken ein.</string>
+    <string name="ha_setup_instructions">1. Installiere die Brush-Companion-Integration von https://github.com/TobiPeterG/brush-companion-ha in deinem Home Assistant und starte es neu.\n2. Füge die Integration unter Einstellungen → Geräte &amp; Dienste → Integration hinzufügen → Brush Companion hinzu und gib der Bürste einen Namen. Home Assistant zeigt dann einen QR-Code.\n3. Scanne diesen QR-Code hier mit „QR-Code scannen“ oder füge den angezeigten Link ein.\nQR-Code verloren? Öffne in Home Assistant Einstellungen → Geräte &amp; Dienste → Brush Companion → Konfigurieren, um ihn wieder anzuzeigen (oder den Token zu erneuern).\nAlternativ kannst du die Basis-URL deiner Instanz (z. B. http://192.168.1.10:8123) und den Token aus diesem Dialog eingeben, oder einen Langfristigen Zugriffstoken aus deinem Profil → Sicherheit → Langfristige Zugriffstoken.</string>
 
     <!-- Tipps & Tricks -->
     <string name="tips_tab_general">Mundgesundheit</string>

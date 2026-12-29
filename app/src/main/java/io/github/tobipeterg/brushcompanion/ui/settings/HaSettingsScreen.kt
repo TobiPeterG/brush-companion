@@ -13,6 +13,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -24,6 +25,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavHostController
@@ -40,6 +43,7 @@ fun HaSettingsScreen(vm: AppViewModel, nav: NavHostController) {
 
     var url by remember { mutableStateOf(vm.haUrl ?: "") }
     var token by remember { mutableStateOf(vm.haToken ?: "") }
+    var tokenVisible by remember { mutableStateOf(false) }
     var scanError by remember { mutableStateOf(false) }
 
     LaunchedEffect(state) {
@@ -86,6 +90,20 @@ fun HaSettingsScreen(vm: AppViewModel, nav: NavHostController) {
             onValueChange = { token = it },
             label = { Text(stringResource(R.string.ha_token)) },
             singleLine = true,
+            // Masked by default: the field holds the stored secret. The
+            // toggle lets the user check what was pasted.
+            visualTransformation = if (tokenVisible) VisualTransformation.None
+            else PasswordVisualTransformation(),
+            trailingIcon = {
+                TextButton(onClick = { tokenVisible = !tokenVisible }) {
+                    Text(
+                        stringResource(
+                            if (tokenVisible) R.string.ha_token_hide else R.string.ha_token_show,
+                        ),
+                        fontSize = 12.sp,
+                    )
+                }
+            },
             modifier = Modifier.fillMaxWidth(),
         )
 

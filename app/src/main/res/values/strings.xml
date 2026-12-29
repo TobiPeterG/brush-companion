@@ -27,7 +27,9 @@
     <string name="ha_connect">Connect</string>
     <string name="ha_ignore">Ignore</string>
     <string name="ha_url">Base URL (e.g. http://192.168.1.10:8123)</string>
-    <string name="ha_token">Long-lived access token</string>
+    <string name="ha_token">Pairing token or long-lived access token</string>
+    <string name="ha_token_show">Show token</string>
+    <string name="ha_token_hide">Hide token</string>
     <string name="ha_save">Save and connect</string>
 
     <string name="status_connected">Connected</string>
@@ -269,7 +271,7 @@
     <string name="ha_sync_now">Sync now</string>
     <string name="ha_disconnect">Disconnect</string>
     <string name="ha_setup_intro">Connect Brush Companion to your Home Assistant to sync sessions, habits and brush head data and to read existing history.</string>
-    <string name="ha_setup_instructions">1. Install the Brush Companion integration from https://github.com/TobiPeterG/brush-companion-ha into your Home Assistant and restart it.\n2. Add the integration under Settings → Devices &amp; services → Add integration → Brush Companion and give the brush a name. Home Assistant then shows a QR code.\n3. Scan that QR code here with "Scan QR code", or paste the link it shows.\nAlternatively enter the base URL of your instance (e.g. http://192.168.1.10:8123) and a long-lived access token from your profile → Security → Long-lived access tokens.</string>
+    <string name="ha_setup_instructions">1. Install the Brush Companion integration from https://github.com/TobiPeterG/brush-companion-ha into your Home Assistant and restart it.\n2. Add the integration under Settings → Devices &amp; services → Add integration → Brush Companion and give the brush a name. Home Assistant then shows a QR code.\n3. Scan that QR code here with "Scan QR code", or paste the link it shows.\nLost the QR code? In Home Assistant open Settings → Devices &amp; services → Brush Companion → Configure to show it again (or rotate the token).\nYou can also enter the base URL of your instance (e.g. http://192.168.1.10:8123) and the token from that screen, or a long-lived access token from your profile → Security → Long-lived access tokens.</string>
 
     <!-- Tips & tricks -->
     <string name="tips_tab_general">Oral health</string>
